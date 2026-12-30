@@ -51,6 +51,7 @@ public final class TntOptimizerPlugin extends JavaPlugin implements TabExecutor 
 
     @Override
     public void onEnable() {
+        migrateOldData();
         saveDefaultConfig();
         settings = new PaperSettings(this);
         settings.load();
@@ -140,6 +141,28 @@ public final class TntOptimizerPlugin extends JavaPlugin implements TabExecutor 
                 send(sender, tr(sender, "worlds.usage"), NamedTextColor.GRAY);
             }
             default -> send(sender, tr(sender, "worlds.usage"), NamedTextColor.RED);
+        }
+    }
+
+    /** Eski ad (TNTOptimizer) klasöründeki ayarları, yeni klasör henüz boşken bir kez kopyalar. */
+    private void migrateOldData() {
+        try {
+            java.nio.file.Path old = getDataFolder().toPath().resolveSibling("TNTOptimizer");
+            java.nio.file.Path now = getDataFolder().toPath();
+            if (!java.nio.file.Files.isDirectory(old) || java.nio.file.Files.exists(now.resolve("config.yml"))) return;
+            try (var walk = java.nio.file.Files.walk(old)) {
+                for (java.nio.file.Path src : (Iterable<java.nio.file.Path>) walk::iterator) {
+                    java.nio.file.Path dst = now.resolve(old.relativize(src).toString());
+                    if (java.nio.file.Files.isDirectory(src)) java.nio.file.Files.createDirectories(dst);
+                    else {
+                        java.nio.file.Files.createDirectories(dst.getParent());
+                        java.nio.file.Files.copy(src, dst, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    }
+                }
+            }
+            getLogger().info("Eski ayarlar plugins/TNTOptimizer klasöründen içe aktarıldı.");
+        } catch (Exception e) {
+            getLogger().warning("Eski ayarlar içe aktarılamadı: " + e);
         }
     }
 

@@ -15,9 +15,9 @@ if (api != null) {
 
 Interface: `dev.tntoptimizer.api.TntOptimizerApi` (in the Paper jar). Call from the main thread. Remove your exemption in `onDisable`.
 
-## Optional add-on jar: `TNTOptimizer-Integrations-<version>.jar` (experimental)
+## Optional add-on jar: `Kaboomless-Integrations-<version>.jar` (experimental)
 
-Drop it next to the main jar. It needs `TNTOptimizer`; PlaceholderAPI and WorldGuard are optional.
+Drop it next to the main jar. It needs `Kaboomless`; PlaceholderAPI and WorldGuard are optional.
 
 ### PlaceholderAPI
 | Placeholder | Value |

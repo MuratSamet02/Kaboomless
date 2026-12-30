@@ -24,9 +24,9 @@ Bu komut yalnızca patlama *hesabını* ölçer; sunucudaki gerçek kazanç içi
 | Senaryo | Mod | En düşük TPS | En yüksek MSPT | Lag süresi (sn) | İstemci FPS |
 |---|---|---|---|---|---|
 | 10k TNT küp | vanilla | | | | |
-| 10k TNT küp | TNT Optimizer | | | | |
+| 10k TNT küp | Kaboomless | | | | |
 | TNT topu | vanilla | | | | |
-| TNT topu | TNT Optimizer | | | | |
+| TNT topu | Kaboomless | | | | |
 
 ## Paylaşırken şunları yaz
 Donanım (CPU/RAM), Minecraft ve Paper sürümü, eklenti sürümü, `config.yml`, TNT sayısı ve düzeni, spark rapor bağlantıları. Kötü sonuçları da paylaşın; darboğazı birlikte buluruz.

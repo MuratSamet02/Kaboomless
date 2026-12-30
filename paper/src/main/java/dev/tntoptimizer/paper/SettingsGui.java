@@ -54,7 +54,7 @@ public final class SettingsGui implements Listener {
     public void open(Player p) {
         Holder h = new Holder();
         h.lang = s.lang(p.locale());
-        h.inv = Bukkit.createInventory(h, 54, Component.text("TNT Optimizer", NamedTextColor.DARK_RED));
+        h.inv = Bukkit.createInventory(h, 54, Component.text("Kaboomless", NamedTextColor.DARK_RED));
         render(h.inv, h.lang);
         p.openInventory(h.inv);
     }

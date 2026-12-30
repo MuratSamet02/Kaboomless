@@ -6,7 +6,7 @@ import org.bukkit.World;
 import java.util.function.Predicate;
 
 /**
- * TNT Optimizer genel API'si. Başka eklentiler {@code ServicesManager} üzerinden alır:
+ * Kaboomless genel API'si. Başka eklentiler {@code ServicesManager} üzerinden alır:
  * <pre>{@code
  * TntOptimizerApi api = Bukkit.getServicesManager().load(TntOptimizerApi.class);
  * if (api != null) double tps = api.getTps();

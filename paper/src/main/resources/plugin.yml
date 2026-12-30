@@ -1,17 +1,17 @@
-name: TNTOptimizer
+name: Kaboomless
 version: '${version}'
 main: dev.tntoptimizer.paper.TntOptimizerPlugin
 api-version: '26.1.2'
 description: Fast TNT explosion engine with an in-game settings menu
 commands:
   tntopt:
-    description: TNT Optimizer settings menu and commands
+    description: Kaboomless settings menu and commands
     usage: /tntopt [gui|reload|stats|debug|preset|bench|lang|worlds]
-    aliases: [tntoptimizer]
+    aliases: [tntoptimizer, kaboomless]
     permission: tntoptimizer.admin
 permissions:
   tntoptimizer.admin:
-    description: TNT Optimizer administration
+    description: Kaboomless administration
     default: op
   tntoptimizer.bypass:
     description: TNT ignited by this player always uses the vanilla explosion path (no merging, grouping or fast engine)

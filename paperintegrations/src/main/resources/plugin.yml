@@ -1,7 +1,7 @@
-name: TNTOptimizerIntegrations
+name: KaboomlessIntegrations
 version: '${version}'
 main: dev.tntoptimizer.integrations.IntegrationsPlugin
 api-version: '26.1.2'
-description: PlaceholderAPI placeholders and a WorldGuard region flag for TNT Optimizer
-depend: [TNTOptimizer]
+description: PlaceholderAPI placeholders and a WorldGuard region flag for Kaboomless
+depend: [Kaboomless]
 softdepend: [PlaceholderAPI, WorldGuard]

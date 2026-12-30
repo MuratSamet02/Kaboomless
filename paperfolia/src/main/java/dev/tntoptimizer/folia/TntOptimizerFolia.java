@@ -15,7 +15,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.List;
 import java.util.Locale;
 
-/** TNT Optimizer — Folia (experimental, reduced): commands + config; no GUI, grouping, merging or adaptation. */
+/** Kaboomless — Folia (experimental, reduced): commands + config; no GUI, grouping, merging or adaptation. */
 public final class TntOptimizerFolia extends JavaPlugin implements TabExecutor {
 
     private PaperSettings settings;

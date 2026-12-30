@@ -1,5 +1,12 @@
 # Changelog / Değişiklik günlüğü
 
+## 2.0.0 — Yeni ad: Kaboomless
+- Ürün adı **Kaboomless** oldu: eklenti/mod görünen adı, jar adları (`Kaboomless-Paper-…`, `-Fabric-`, `-Folia-`, `-NeoForge-`, `-Forge-`, `-Integrations-`), plugin.yml `name`, log öneki, 5 dilli mesajlar, README/docs, workflow'lar ve duman testleri
+- **Değişmeyenler** (uyumluluk): komut `/tntopt` (+ yeni takma ad `/kaboomless`), izinler `tntoptimizer.*`, Fabric/Forge mod kimliği `tntoptimizer`, `config/tntoptimizer.json`, Java paketi `dev.tntoptimizer`, API sınıfı `TntOptimizerApi`
+- Paper: eski `plugins/TNTOptimizer/` klasörü, yeni klasör boşsa bir kez otomatik içe aktarılır
+- Eski adlı bir jar ile yenisini birlikte kurma; eskisini sil. Geçmiş girdiler eski adı korur
+- Yeni site: `docs/site/` (Explosion Lab etkileşimli demo, 5 dil)
+
 ## 1.8.1 — Folia derleme düzeltmesi
 - `paperfolia` kaynak kümesinden `ApiImpl.java` çıkarıldı (`Explosions`'a bağlı olduğu için Folia'da derlenmiyordu; `cannot find symbol Explosions`). Düzeltme Actions logundaki hataya dayanır, yeniden derleme bekleniyor
 

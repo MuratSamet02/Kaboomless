@@ -1,6 +1,6 @@
 # Çeviri rehberi / Translating
 
-TNT Optimizer şu dillerde gelir: **English, Türkçe, Deutsch, Español, Русский**.
+Kaboomless şu dillerde gelir: **English, Türkçe, Deutsch, Español, Русский**.
 Çevirilerde hata gördüysen veya yeni dil eklemek istiyorsan pull request aç!
 
 ## 1) Paper / Folia (sunucu mesajları ve oyun içi menü)
@@ -24,5 +24,5 @@ Dosyalar: `fabric/src/main/resources/assets/tntoptimizer/lang/<dil>_<ülke>.json
 
 ---
 
-TNT Optimizer ships in **English, Türkçe, Deutsch, Español, Русский**. See the steps above (the code and file names are the same).
+Kaboomless ships in **English, Türkçe, Deutsch, Español, Русский**. See the steps above (the code and file names are the same).
 Pull requests with fixes or new languages are very welcome.

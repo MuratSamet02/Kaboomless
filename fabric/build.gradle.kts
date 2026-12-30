@@ -4,7 +4,7 @@ plugins {
 }
 
 base {
-    archivesName.set("TNTOptimizer-Fabric")
+    archivesName.set("Kaboomless-Fabric")
 }
 
 repositories {

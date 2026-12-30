@@ -145,7 +145,7 @@ public final class TntConfig {
             denseDefer = d.denseDefer;
             denseDeferThreshold = Math.max(1, Math.min(1000, d.denseDeferThreshold == 0 ? 24 : d.denseDeferThreshold));
         } catch (Exception e) {
-            System.err.println("[TNTOptimizer] Ayar dosyası okunamadı, varsayılanlar kullanılıyor: " + e);
+            System.err.println("[Kaboomless] Ayar dosyası okunamadı, varsayılanlar kullanılıyor: " + e);
         }
     }
 
@@ -173,7 +173,7 @@ public final class TntConfig {
         try (Writer w = Files.newBufferedWriter(file(), StandardCharsets.UTF_8)) {
             GSON.toJson(d, w);
         } catch (Exception e) {
-            System.err.println("[TNTOptimizer] Ayar dosyası yazılamadı: " + e);
+            System.err.println("[Kaboomless] Ayar dosyası yazılamadı: " + e);
         }
     }
 }

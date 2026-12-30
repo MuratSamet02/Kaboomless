@@ -46,7 +46,7 @@ cp "$LOG" "$OUT/server.log"
 # 5) Denetim
 grep -qiE "tntoptimizer" "$LOG" || fail "mod yüklenenler arasında görünmüyor"
 [ -f "$W/config/tntoptimizer.json" ] || fail "config/tntoptimizer.json oluşmadı (mod başlatılamadı)"
-BAD=$(grep -nE "Critical injection failure|InvalidInjectionException|MixinTransformerError|Mixin apply for mod tntoptimizer failed|^\s+at dev\.tntoptimizer|\[TNTOptimizer\].*(hata|Hızlı hesaplama)" "$LOG" | head -20)
+BAD=$(grep -nE "Critical injection failure|InvalidInjectionException|MixinTransformerError|Mixin apply for mod tntoptimizer failed|^\s+at dev\.tntoptimizer|\[Kaboomless\].*(hata|Hızlı hesaplama)" "$LOG" | head -20)
 [ -z "$BAD" ] || fail $'mixin/mod hatası:\n'"$BAD"
 WARN=$(grep -nE "tntoptimizer.*(WARN|failed)|\[mixin\].*tntoptimizer" "$LOG" | head -5)
 [ -z "$WARN" ] || sum $'⚠️ Uyarılar (isteğe bağlı mixin devre dışı kalmış olabilir):\n'"$WARN"

@@ -52,7 +52,7 @@ public final class DeferQueue {
             } catch (Throwable t) {
                 if (!warned) {
                     warned = true;
-                    System.err.println("[TNTOptimizer] Ertelenmiş patlama hata verdi: " + t);
+                    System.err.println("[Kaboomless] Ertelenmiş patlama hata verdi: " + t);
                 }
             } finally {
                 bypass = prev;

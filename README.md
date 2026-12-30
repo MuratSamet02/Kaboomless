@@ -2,7 +2,7 @@
 <a id="top"></a>
 <div align="center">
 
-# 💥 TNT Optimizer
+# 💥 Kaboomless
 
 Minecraft Java **26.1.2** · Java **25** · Paper & Fabric
 
@@ -40,8 +40,8 @@ Two separate builds are published on the [Releases](../../releases) page:
 
 | Edition | File | Install into |
 |---|---|---|
-| **Paper** | `TNTOptimizer-Paper-x.y.z.jar` | server `plugins/` folder |
-| **Fabric** | `TNTOptimizer-Fabric-x.y.z.jar` | `mods/` folder (server or client) |
+| **Paper** | `Kaboomless-Paper-x.y.z.jar` | server `plugins/` folder |
+| **Fabric** | `Kaboomless-Fabric-x.y.z.jar` | `mods/` folder (server or client) |
 
 > Experimental builds (Paper/Fabric 1.21.x, Folia, NeoForge and Forge 26.1.2) may be attached to the releases; they are not verified yet. Folia is a reduced build: no GUI, grouping, merging or adaptation.
 
@@ -188,8 +188,8 @@ MIT
 
 | Sürüm | Dosya | Nereye |
 |---|---|---|
-| **Paper** | `TNTOptimizer-Paper-x.y.z.jar` | sunucunun `plugins/` klasörü |
-| **Fabric** | `TNTOptimizer-Fabric-x.y.z.jar` | `mods/` klasörü (sunucu veya istemci) |
+| **Paper** | `Kaboomless-Paper-x.y.z.jar` | sunucunun `plugins/` klasörü |
+| **Fabric** | `Kaboomless-Fabric-x.y.z.jar` | `mods/` klasörü (sunucu veya istemci) |
 
 > Deneysel derlemeler (Paper/Fabric 1.21.x, Folia, NeoForge ve Forge 26.1.2) release'lere eklenebilir; henüz doğrulanmadı. Folia sürümü sadedir: GUI, gruplama, birleştirme ve uyum yok.
 
@@ -336,8 +336,8 @@ Auf der [Releases](../../releases)-Seite gibt es zwei getrennte Versionen:
 
 | Edition | Datei | Ablegen in |
 |---|---|---|
-| **Paper** | `TNTOptimizer-Paper-x.y.z.jar` | Ordner `plugins/` des Servers |
-| **Fabric** | `TNTOptimizer-Fabric-x.y.z.jar` | Ordner `mods/` (Server oder Client) |
+| **Paper** | `Kaboomless-Paper-x.y.z.jar` | Ordner `plugins/` des Servers |
+| **Fabric** | `Kaboomless-Fabric-x.y.z.jar` | Ordner `mods/` (Server oder Client) |
 
 > Experimentelle Builds (Paper/Fabric 1.21.x, Folia, NeoForge und Forge 26.1.2) können den Releases beigefügt sein; sie sind noch nicht verifiziert. Folia ist ein reduzierter Build: keine GUI, Gruppierung, Zusammenführung oder Anpassung.
 
@@ -484,8 +484,8 @@ En la página de [Releases](../../releases) hay dos versiones separadas:
 
 | Edición | Archivo | Dónde instalar |
 |---|---|---|
-| **Paper** | `TNTOptimizer-Paper-x.y.z.jar` | carpeta `plugins/` del servidor |
-| **Fabric** | `TNTOptimizer-Fabric-x.y.z.jar` | carpeta `mods/` (servidor o cliente) |
+| **Paper** | `Kaboomless-Paper-x.y.z.jar` | carpeta `plugins/` del servidor |
+| **Fabric** | `Kaboomless-Fabric-x.y.z.jar` | carpeta `mods/` (servidor o cliente) |
 
 > Las compilaciones experimentales (Paper/Fabric 1.21.x, Folia, NeoForge y Forge 26.1.2) pueden adjuntarse a los releases; aún no están verificadas. Folia es una versión reducida: sin GUI, agrupación, fusión ni adaptación.
 
@@ -632,8 +632,8 @@ MIT
 
 | Версия | Файл | Куда класть |
 |---|---|---|
-| **Paper** | `TNTOptimizer-Paper-x.y.z.jar` | папка `plugins/` сервера |
-| **Fabric** | `TNTOptimizer-Fabric-x.y.z.jar` | папка `mods/` (сервер или клиент) |
+| **Paper** | `Kaboomless-Paper-x.y.z.jar` | папка `plugins/` сервера |
+| **Fabric** | `Kaboomless-Fabric-x.y.z.jar` | папка `mods/` (сервер или клиент) |
 
 > Экспериментальные сборки (Paper/Fabric 1.21.x, Folia, NeoForge и Forge 26.1.2) могут прилагаться к релизам; они пока не проверены. Folia — урезанная сборка: без GUI, группировки, объединения и адаптации.
 

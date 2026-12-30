@@ -1,7 +1,7 @@
 // PlaceholderAPI + WorldGuard entegrasyonu: AYRI küçük eklenti jar'ı (ana jar'a bağımlılık eklenmez).
 // Yalnızca -Pintegrations=true ile açılır:
 //   gradle :paperintegrations:build -Pintegrations=true
-// Çalışma zamanında TNTOptimizer eklentisine bağlıdır (API: dev.tntoptimizer.api.TntOptimizerApi).
+// Çalışma zamanında Kaboomless eklentisine bağlıdır (API: dev.tntoptimizer.api.TntOptimizerApi).
 plugins {
     java
 }
@@ -10,7 +10,7 @@ val papi = (findProperty("papiVersion") as String?) ?: "2.11.7"
 val wg = (findProperty("wgVersion") as String?) ?: "7.0.18"
 
 base {
-    archivesName.set("TNTOptimizer-Integrations")
+    archivesName.set("Kaboomless-Integrations")
 }
 
 repositories {

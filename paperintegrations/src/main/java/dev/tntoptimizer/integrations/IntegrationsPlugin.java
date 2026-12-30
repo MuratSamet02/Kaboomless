@@ -8,7 +8,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.function.Predicate;
 
 /**
- * TNT Optimizer için isteğe bağlı entegrasyonlar. PlaceholderAPI ve WorldGuard yalnızca yüklüyse
+ * Kaboomless için isteğe bağlı entegrasyonlar. PlaceholderAPI ve WorldGuard yalnızca yüklüyse
  * kullanılır; ilgili sınıflar o zamana kadar yüklenmediği için eksik eklenti hata vermez.
  */
 public final class IntegrationsPlugin extends JavaPlugin {
@@ -33,7 +33,7 @@ public final class IntegrationsPlugin extends JavaPlugin {
     public void onEnable() {
         api = Bukkit.getServicesManager().load(TntOptimizerApi.class);
         if (api == null) {
-            getLogger().warning("TNTOptimizer API not found; disabling.");
+            getLogger().warning("Kaboomless API not found; disabling.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }

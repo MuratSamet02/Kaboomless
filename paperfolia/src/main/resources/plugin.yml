@@ -1,4 +1,4 @@
-name: TNTOptimizer
+name: Kaboomless
 version: '${version}'
 main: dev.tntoptimizer.folia.TntOptimizerFolia
 api-version: '26.1.2'
@@ -6,11 +6,11 @@ folia-supported: true
 description: Fast TNT explosion engine (Folia, experimental)
 commands:
   tntopt:
-    description: TNT Optimizer commands
+    description: Kaboomless commands
     usage: /tntopt [reload|stats|preset <name>|lang <code>]
-    aliases: [tntoptimizer]
+    aliases: [tntoptimizer, kaboomless]
     permission: tntoptimizer.admin
 permissions:
   tntoptimizer.admin:
-    description: TNT Optimizer administration
+    description: Kaboomless administration
     default: op

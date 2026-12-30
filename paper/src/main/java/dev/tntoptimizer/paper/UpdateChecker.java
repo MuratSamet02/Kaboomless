@@ -48,7 +48,7 @@ final class UpdateChecker implements Listener {
             HttpRequest req = HttpRequest.newBuilder(URI.create("https://api.github.com/repos/" + s.updateRepo + "/releases?per_page=10"))
                     .timeout(Duration.ofSeconds(10))
                     .header("Accept", "application/vnd.github+json")
-                    .header("User-Agent", "TNTOptimizer-UpdateCheck")
+                    .header("User-Agent", "Kaboomless-UpdateCheck")
                     .GET().build();
             HttpResponse<String> r = http.send(req, HttpResponse.BodyHandlers.ofString());
             if (r.statusCode() != 200) return;

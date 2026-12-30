@@ -8,7 +8,7 @@ val paperApi = (findProperty("paperApi") as String?) ?: "1.21.4-R0.1-SNAPSHOT"
 val targetLabel = (findProperty("targetLabel") as String?) ?: "1.21.x"
 
 base {
-    archivesName.set("TNTOptimizer-Paper-$targetLabel")
+    archivesName.set("Kaboomless-Paper-$targetLabel")
 }
 
 repositories {

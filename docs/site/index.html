@@ -1,129 +1,545 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TNT Optimizer</title>
-<meta name="description" content="Fast TNT explosion engine for Paper and Fabric (Minecraft 26.1.2): same craters, far fewer world reads.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaboomless — Boom. Without the lag.</title>
+<meta name="description" content="Kaboomless is a fast TNT explosion engine for Paper and Fabric (Minecraft 26.1.2): same craters, far fewer world reads, no cancelled explosions.">
+<meta name="theme-color" content="#0b0d12">
+<meta name="kb-repo" content="">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff6a2b'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EK%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#10141a;--fg:#e8edf3;--mut:#9aa7b6;--card:#18202a;--acc:#ff7a3d;--bd:#26313e}
-@media (prefers-color-scheme: light){:root{--bg:#f6f8fa;--fg:#14202b;--mut:#566474;--card:#fff;--acc:#d9531e;--bd:#d8dee5}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:0 18px}
-header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.lang button{background:var(--card);color:var(--fg);border:1px solid var(--bd);padding:5px 10px;border-radius:8px;cursor:pointer;margin-left:4px}
-.lang button.on{border-color:var(--acc);color:var(--acc)}
-.banner{border-radius:16px;overflow:hidden;border:1px solid var(--bd);margin:10px 0 24px}
-.banner svg{display:block;width:100%;height:auto}
-h1{font-size:2rem;margin:.2em 0}h2{margin:1.6em 0 .4em;font-size:1.3rem}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 18px;margin:10px 0}
-ul{padding-left:1.2em}code{background:var(--card);border:1px solid var(--bd);padding:1px 6px;border-radius:6px}
-table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left}
-a{color:var(--acc)}.btn{display:inline-block;background:var(--acc);color:#fff;padding:9px 16px;border-radius:10px;text-decoration:none;margin:4px 6px 4px 0}
-footer{color:var(--mut);padding:30px 0 50px;font-size:.9rem}
-.mut{color:var(--mut)}
+:root{--bg:#0b0d12;--bg2:#10141c;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);--bd:rgba(255,255,255,.10);--fg:#eef2f8;--mut:#9aa6b8;--a1:#ff6a2b;--a2:#ff2e7e;--a3:#ffb02e;--ok:#3ddc97;--warn:#ffb02e;--r:18px;--shadow:0 20px 60px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#f6f7fb;--bg2:#eceff6;--card:rgba(255,255,255,.75);--card2:#fff;--bd:rgba(20,30,50,.12);--fg:#121a27;--mut:#566377;--ok:#0f9d63;--warn:#b86e00;--shadow:0 20px 50px rgba(30,40,70,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 15% -10%,rgba(255,106,43,.18),transparent 60%),radial-gradient(800px 500px at 95% 5%,rgba(255,46,126,.14),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(255,176,46,.08),transparent 60%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;background-image:linear-gradient(var(--bd) 1px,transparent 1px),linear-gradient(90deg,var(--bd) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;gap:14px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:1.15rem}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:1rem;box-shadow:0 6px 18px rgba(255,80,60,.4)}
+.links{display:flex;gap:4px;margin-left:12px;flex:1;overflow-x:auto;scrollbar-width:none}.links a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-size:.93rem;white-space:nowrap}.links a:hover{color:var(--fg);background:var(--card)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill,select{background:var(--card);border:1px solid var(--bd);color:var(--fg);border-radius:10px;padding:7px 11px;font:inherit;font-size:.88rem;cursor:pointer}
+.pill:hover,select:hover{background:var(--card2)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer;font:inherit;font-weight:700}
+.btn.primary{background:linear-gradient(135deg,var(--a1),var(--a2));border:0;color:#fff;box-shadow:0 10px 30px rgba(255,80,60,.35)}
+.btn:hover{transform:translateY(-1px)}.btn{transition:transform .15s}
+.hero{position:relative;padding:72px 0 40px;text-align:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--bd);background:var(--card);border-radius:999px;font-size:.85rem;color:var(--mut)}
+.badge b{color:var(--a3)}
+h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.04em;margin:18px 0 14px;font-weight:900}
+.grad{background:linear-gradient(100deg,var(--a3),var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.lead{max-width:680px;margin:0 auto 26px;color:var(--mut);font-size:1.15rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.chip{display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:.9rem}
+.chip svg{width:18px;height:18px;color:var(--a1)}
+section{padding:68px 0}
+.eyebrow{color:var(--a1);font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.03em;margin:.2em 0 .3em;line-height:1.1}
+.sub{color:var(--mut);max-width:680px;margin:0 0 28px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:20px;backdrop-filter:blur(6px)}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.feat{transition:transform .2s,border-color .2s}.feat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--a1) 55%,var(--bd))}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,106,43,.22),rgba(255,46,126,.18));color:var(--a1);margin-bottom:10px}.ico svg{width:22px;height:22px}
+.feat h3{margin:0 0 4px;font-size:1.05rem}.feat p{margin:0;color:var(--mut);font-size:.95rem}
+/* Lab */
+.lab{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--bd);background:#07090d;box-shadow:var(--shadow)}
+#labc{display:block;width:100%;height:auto;cursor:crosshair;image-rendering:pixelated}
+.hint{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:#c6d0de;background:rgba(0,0,0,.55);padding:4px 10px;border-radius:8px;pointer-events:none}
+.panel{display:flex;flex-direction:column;gap:14px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--a1)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--bd);padding:4px;border-radius:12px}
+.seg button{border:0;background:transparent;color:var(--mut);padding:9px;border-radius:9px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.bar{height:12px;border-radius:99px;background:var(--card2);overflow:hidden;border:1px solid var(--bd)}.bar i{display:block;height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.row{display:flex;justify-content:space-between;font-size:.9rem;margin:10px 0 5px}.row b{font-variant-numeric:tabular-nums}
+.same{display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700}
+.note{color:var(--mut);font-size:.82rem}
+/* steps */
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.step{position:relative;padding-top:48px}.step:before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:20px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-weight:800;font-size:.9rem}
+.step h3{margin:0 0 4px;font-size:1.05rem}.step p{margin:0;color:var(--mut);font-size:.95rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:11px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:.85rem}
+.tw{overflow-x:auto}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700;border:1px solid var(--bd)}
+.tag.main{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.tag.exp{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.plat{display:flex;flex-direction:column;gap:6px}.plat h3{margin:0;display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:1.05rem}.plat p{margin:0;color:var(--mut);font-size:.92rem}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--mut);padding:8px 14px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}.tabs button.on{color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent}
+ol.how{margin:0;padding-left:1.2em}ol.how li{margin:6px 0}
+pre{margin:0;background:#080a0f;color:#d6e0ee;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:relative}
+[data-theme=light] pre{background:#0f1521}
+.copy{position:absolute;top:8px;right:8px;font-size:.75rem;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18);cursor:pointer}
+.pre{position:relative}
+code.k{background:var(--card2);border:1px solid var(--bd);border-radius:7px;padding:1px 7px;font:.88em ui-monospace,Menlo,Consolas,monospace;cursor:pointer}
+details{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:4px 16px;margin:8px 0}summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--a1);font-size:1.3rem;line-height:1}details[open] summary:after{content:"–"}details p{margin:0 0 14px;color:var(--mut)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dl .btn{justify-content:space-between;width:100%;margin-top:6px;font-size:.9rem}
+.ver{color:var(--mut);font-size:.85rem}
+footer{border-top:1px solid var(--bd);padding:34px 0 60px;color:var(--mut);font-size:.9rem}
+.fgrid{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:700px){.links{display:none}.hero{padding-top:44px}}
+:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 </style>
 </head>
 <body>
+<nav><div class="wrap nav">
+  <a class="logo" href="#top"><i>K</i>Kaboomless</a>
+  <div class="links" id="links"></div>
+  <div class="tools">
+    <select id="lang" aria-label="Language"><option value="en">EN</option><option value="tr">TR</option><option value="de">DE</option><option value="es">ES</option><option value="ru">RU</option></select>
+    <button class="pill" id="theme" aria-label="Theme">☾</button>
+    <a class="pill" id="gh" href="#" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><canvas id="bg" aria-hidden="true"></canvas>
 <div class="wrap">
-<header>
-  <strong>TNT Optimizer</strong>
-  <div class="lang" id="lang"></div>
-</header>
+  <span class="badge"><b>26.1.2</b> · Paper · Fabric</span>
+  <h1><span data-i="h1a"></span><br><span class="grad" data-i="h1b"></span></h1>
+  <p class="lead" data-i="lead"></p>
+  <div class="cta"><a class="btn primary" href="#download" data-i="cta1"></a><a class="btn" href="#lab" data-i="cta2"></a></div>
+  <div class="chips" id="chips"></div>
+</div></header>
 
-<div class="banner" aria-hidden="true">
-<svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg">
-  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff7a3d"/><stop offset="1" stop-color="#b3261e"/></linearGradient></defs>
-  <rect width="900" height="220" fill="url(#g)"/>
-  <g fill="#fff" opacity=".9"><rect x="70" y="70" width="80" height="80" rx="6"/><rect x="150" y="70" width="80" height="80" rx="6" opacity=".7"/><rect x="110" y="150" width="80" height="40" rx="6" opacity=".5"/></g>
-  <text x="270" y="108" font-size="52" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">TNT Optimizer</text>
-  <text x="272" y="148" font-size="22" fill="#fff" opacity=".92" font-family="system-ui,sans-serif">Paper · Fabric · Minecraft 26.1.2</text>
-</svg>
-</div>
+<section id="lab"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="lab_e"></div><h2 data-i="lab_h"></h2><p class="sub" data-i="lab_s"></p></div>
+  <div class="lab reveal">
+    <div class="stage"><canvas id="labc" width="896" height="480"></canvas><div class="hint" data-i="lab_hint"></div></div>
+    <div class="panel">
+      <div class="card ctrl"><label><span data-i="lab_pow"></span><b id="powv">6</b></label><input id="pow" type="range" min="2" max="12" value="6" step="1"></div>
+      <div class="seg" id="seg"><button data-m="vanilla" class="on" data-i="lab_van"></button><button data-m="cache" data-i="lab_cache"></button></div>
+      <div class="card">
+        <div class="row"><span data-i="lab_rv"></span><b id="rv">–</b></div><div class="bar"><i id="bv" style="width:0;background:linear-gradient(90deg,#ff6a2b,#ff2e7e)"></i></div>
+        <div class="row"><span data-i="lab_rc"></span><b id="rc">–</b></div><div class="bar"><i id="bc" style="width:0;background:linear-gradient(90deg,#3ddc97,#2ec4ff)"></i></div>
+        <div class="row" style="margin-top:14px"><span data-i="lab_cr"></span><b id="cr">–</b></div>
+        <div class="same" id="same"></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn primary" id="boom" data-i="lab_boom"></button><button class="btn" id="reroll" data-i="lab_re"></button></div>
+      <p class="note" data-i="lab_note"></p>
+    </div>
+  </div>
+</div></section>
 
-<h1 data-i="title"></h1>
-<p data-i="lead"></p>
-<p id="dl"></p>
+<section id="features"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="f_e"></div><h2 data-i="f_h"></h2><p class="sub" data-i="f_s"></p></div>
+  <div class="grid g3" id="feat"></div>
+</div></section>
 
-<h2 data-i="h_feat"></h2>
-<div class="card"><ul data-i-list="feat"></ul></div>
+<section id="how"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="how_e"></div><h2 data-i="how_h"></h2></div>
+  <div class="steps" id="steps"></div>
+  <div class="card tw reveal" style="margin-top:18px"><table><thead><tr id="algh"></tr></thead><tbody id="algb"></tbody></table></div>
+</div></section>
 
-<h2 data-i="h_inst"></h2>
-<div class="card"><ol data-i-list="inst"></ol></div>
+<section id="platforms"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="p_e"></div><h2 data-i="p_h"></h2><p class="sub" data-i="p_s"></p></div>
+  <div class="grid g3" id="plat"></div>
+</div></section>
 
-<h2 data-i="h_bench"></h2>
-<div class="card">
-  <p data-i="bench_p"></p>
-  <table>
-    <thead><tr><th data-i="t_alg"></th><th data-i="t_crater"></th><th data-i="t_reads"></th></tr></thead>
-    <tbody>
-      <tr><td>VANILLA</td><td data-i="c_van"></td><td data-i="r_van"></td></tr>
-      <tr><td>RAY_CACHE</td><td data-i="c_ray"></td><td data-i="r_ray"></td></tr>
-      <tr><td>WAVEFRONT</td><td data-i="c_wave"></td><td data-i="r_wave"></td></tr>
-    </tbody>
-  </table>
-  <p class="mut" data-i="bench_note"></p>
-</div>
+<section id="install"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="i_e"></div><h2 data-i="i_h"></h2></div>
+  <div class="card reveal"><div class="tabs" id="tabs"></div><ol class="how" id="isteps"></ol></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="reveal"><h3 data-i="cmd_h"></h3><div class="card tw"><table><tbody id="cmds"></tbody></table></div></div>
+    <div class="reveal"><h3 data-i="cfg_h"></h3><div class="pre"><button class="copy" data-copy="cfg">copy</button><pre id="cfg"></pre></div></div>
+  </div>
+</div></section>
 
-<h2 data-i="h_status"></h2>
-<div class="card"><p data-i="status"></p></div>
+<section id="integrations"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="int_e"></div><h2 data-i="int_h"></h2><p class="sub" data-i="int_s"></p></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3 data-i="papi_h"></h3><p class="note" data-i="papi_s"></p><div id="papi" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <h3 style="margin-top:18px" data-i="wg_h"></h3><p class="note" data-i="wg_s"></p><div class="pre"><button class="copy" data-copy="wgc">copy</button><pre id="wgc">/rg flag &lt;region&gt; tnt-optimizer deny</pre></div></div>
+    <div class="reveal"><h3 data-i="api_h"></h3><div class="pre"><button class="copy" data-copy="apic">copy</button><pre id="apic"></pre></div></div>
+  </div>
+</div></section>
 
-<footer><a id="repo" href="#">GitHub</a> · <a id="chlog" href="#" data-i="changelog"></a></footer>
-</div>
+<section id="faq"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="q_e"></div><h2 data-i="q_h"></h2></div>
+  <div id="faqs" class="reveal"></div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="reveal"><div class="eyebrow" data-i="d_e"></div><h2 data-i="d_h"></h2><p class="sub" data-i="d_s"></p></div>
+  <div class="dl reveal" id="dl"></div>
+</div></section>
+
+<footer><div class="wrap fgrid"><div><b>Kaboomless</b> — <span data-i="foot"></span></div><div><a id="repo" href="#" target="_blank" rel="noopener">GitHub</a> · <a id="chlog" href="#" target="_blank" rel="noopener" data-i="chlog"></a> · <a id="lic" href="#" target="_blank" rel="noopener" data-i="issues"></a></div></div></footer>
 
 <script>
+/* ================= İçerik (5 dil) ================= */
+const I={ // ikonlar
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',gauge:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/>',cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>',check:'<path d="M5 12l5 5 9-10"/>',tick:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 const T={
-en:{title:"Fast TNT, vanilla-accurate craters",lead:"TNT Optimizer replaces the explosion calculation with a much cheaper one. No explosion is ever cancelled — only the cost is reduced or deferred.",
- h_feat:"Features",feat:["RAY_CACHE: identical crater to vanilla, far fewer world reads (tested)","WAVEFRONT: fastest, close crater, used automatically for small blasts","Merges identical TNT and groups dense blasts; time-budgeted block removal","Adaptive: relaxes or tightens limits with server TPS","In-game settings menu, 5 languages (en, tr, de, es, ru)","Per-world filter, bypass permission, public API, PlaceholderAPI and WorldGuard add-on"],
- h_inst:"Install",inst:["Download the jar for your platform from the latest release.","Paper: drop it into <code>plugins/</code>. Fabric: into <code>mods/</code> (Mod Menu recommended).","Paper: open the menu with <code>/tntopt</code>."],
- h_bench:"Benchmark",bench_p:"Measure on your own terrain with <code>/tntopt bench</code> (also works from the console: <code>tntopt bench &lt;world&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>). The CI smoke test prints the same table in its run summary.",
- t_alg:"Algorithm",t_crater:"Crater",t_reads:"World reads",c_van:"reference",r_van:"baseline",c_ray:"identical to vanilla",r_ray:"much lower (see your bench)",c_wave:"close, not identical (≤ power 5)",r_wave:"lowest",
- bench_note:"No numbers are quoted here on purpose: they depend heavily on terrain and power, so run the bench yourself.",
- h_status:"Status",status:"Paper 26.1.2 is the main target. Fabric, older versions, Folia, NeoForge and Forge builds are experimental. See the changelog for what is verified.",changelog:"Changelog",dl:"Latest releases"},
-tr:{title:"Hızlı TNT, vanilla'ya uygun kraterler",lead:"TNT Optimizer, patlama hesabını çok daha ucuz bir yöntemle değiştirir. Hiçbir patlama iptal edilmez; yalnızca maliyet azaltılır veya ertelenir.",
- h_feat:"Özellikler",feat:["RAY_CACHE: vanilla ile birebir aynı krater, çok daha az dünya okuması (testli)","WAVEFRONT: en hızlı, yakın krater, küçük patlamalarda otomatik kullanılır","Özdeş TNT'leri birleştirir, yoğun patlamaları gruplar; zaman bütçeli blok kaldırma","Uyumlu: sunucu TPS'ine göre sınırları gevşetir/sıkılaştırır","Oyun içi ayar menüsü, 5 dil (en, tr, de, es, ru)","Dünya filtresi, bypass yetkisi, genel API, PlaceholderAPI ve WorldGuard eklentisi"],
- h_inst:"Kurulum",inst:["Platformuna uygun jar'ı son release'ten indir.","Paper: <code>plugins/</code> klasörüne. Fabric: <code>mods/</code> klasörüne (Mod Menu önerilir).","Paper: menüyü <code>/tntopt</code> ile aç."],
- h_bench:"Ölçüm",bench_p:"Kendi arazinde <code>/tntopt bench</code> ile ölç (konsoldan da çalışır: <code>tntopt bench &lt;dünya&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>). CI duman testi aynı tabloyu çalışma özetinde basar.",
- t_alg:"Algoritma",t_crater:"Krater",t_reads:"Dünya okuması",c_van:"referans",r_van:"taban",c_ray:"vanilla ile birebir",r_ray:"çok daha düşük (kendi bench'ine bak)",c_wave:"yakın, birebir değil (güç ≤ 5)",r_wave:"en düşük",
- bench_note:"Bilerek sayı verilmiyor: sonuç arazi ve güce çok bağlı; bench'i kendin çalıştır.",
- h_status:"Durum",status:"Ana hedef Paper 26.1.2. Fabric, eski sürümler, Folia, NeoForge ve Forge derlemeleri deneyseldir. Nelerin doğrulandığı için değişiklik günlüğüne bak.",changelog:"Değişiklik günlüğü",dl:"Son sürümler"},
-de:{title:"Schnelles TNT, vanillagetreue Krater",lead:"TNT Optimizer ersetzt die Explosionsberechnung durch eine deutlich günstigere. Keine Explosion wird abgebrochen — nur die Kosten sinken oder werden verschoben.",
- h_feat:"Funktionen",feat:["RAY_CACHE: identischer Krater wie Vanilla, weit weniger Weltzugriffe (getestet)","WAVEFRONT: am schnellsten, ähnlicher Krater, automatisch bei kleinen Explosionen","Verschmilzt identisches TNT, gruppiert dichte Explosionen; zeitbudgetiertes Blockentfernen","Adaptiv: lockert oder verschärft Grenzen nach Server-TPS","Menü im Spiel, 5 Sprachen (en, tr, de, es, ru)","Weltfilter, Bypass-Recht, öffentliche API, PlaceholderAPI- und WorldGuard-Zusatz"],
- h_inst:"Installation",inst:["Lade das JAR für deine Plattform vom neuesten Release.","Paper: nach <code>plugins/</code>. Fabric: nach <code>mods/</code> (Mod Menu empfohlen).","Paper: Menü mit <code>/tntopt</code> öffnen."],
- h_bench:"Benchmark",bench_p:"Miss auf deinem eigenen Gelände mit <code>/tntopt bench</code> (auch von der Konsole: <code>tntopt bench &lt;Welt&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>). Der CI-Smoke-Test gibt dieselbe Tabelle in der Zusammenfassung aus.",
- t_alg:"Algorithmus",t_crater:"Krater",t_reads:"Weltzugriffe",c_van:"Referenz",r_van:"Basis",c_ray:"identisch zu Vanilla",r_ray:"deutlich niedriger (eigener Bench)",c_wave:"ähnlich, nicht identisch (≤ Stärke 5)",r_wave:"am niedrigsten",
- bench_note:"Absichtlich keine Zahlen: sie hängen stark von Gelände und Stärke ab — führe den Bench selbst aus.",
- h_status:"Status",status:"Hauptziel ist Paper 26.1.2. Fabric, ältere Versionen, Folia, NeoForge und Forge sind experimentell. Was verifiziert ist, steht im Changelog.",changelog:"Changelog",dl:"Neueste Releases"},
-es:{title:"TNT rápido, cráteres fieles a vanilla",lead:"TNT Optimizer sustituye el cálculo de explosiones por uno mucho más barato. Ninguna explosión se cancela: solo se reduce o aplaza el coste.",
- h_feat:"Características",feat:["RAY_CACHE: cráter idéntico a vanilla, muchas menos lecturas del mundo (probado)","WAVEFRONT: el más rápido, cráter cercano, automático en explosiones pequeñas","Fusiona TNT idéntico y agrupa explosiones densas; retirada de bloques con presupuesto de tiempo","Adaptativo: afloja o aprieta límites según los TPS","Menú en el juego, 5 idiomas (en, tr, de, es, ru)","Filtro de mundos, permiso bypass, API pública, complemento de PlaceholderAPI y WorldGuard"],
- h_inst:"Instalación",inst:["Descarga el jar de tu plataforma desde la última release.","Paper: en <code>plugins/</code>. Fabric: en <code>mods/</code> (se recomienda Mod Menu).","Paper: abre el menú con <code>/tntopt</code>."],
- h_bench:"Benchmark",bench_p:"Mide en tu propio terreno con <code>/tntopt bench</code> (también desde la consola: <code>tntopt bench &lt;mundo&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>). La prueba de humo de CI imprime la misma tabla en su resumen.",
- t_alg:"Algoritmo",t_crater:"Cráter",t_reads:"Lecturas del mundo",c_van:"referencia",r_van:"base",c_ray:"idéntico a vanilla",r_ray:"mucho menor (mide tú)",c_wave:"cercano, no idéntico (≤ potencia 5)",r_wave:"el menor",
- bench_note:"No se citan cifras a propósito: dependen mucho del terreno y la potencia; ejecuta el bench tú mismo.",
- h_status:"Estado",status:"El objetivo principal es Paper 26.1.2. Las compilaciones de Fabric, versiones antiguas, Folia, NeoForge y Forge son experimentales. Consulta el changelog para ver qué está verificado.",changelog:"Registro de cambios",dl:"Últimas releases"},
-ru:{title:"Быстрый TNT, кратеры как в vanilla",lead:"TNT Optimizer заменяет расчёт взрывов гораздо более дешёвым. Ни один взрыв не отменяется — снижается или откладывается только стоимость.",
- h_feat:"Возможности",feat:["RAY_CACHE: кратер идентичен vanilla, намного меньше обращений к миру (протестировано)","WAVEFRONT: самый быстрый, близкий кратер, автоматически для малых взрывов","Объединяет одинаковый TNT, группирует плотные взрывы; удаление блоков с бюджетом времени","Адаптивность: ослабляет или ужесточает лимиты по TPS","Меню в игре, 5 языков (en, tr, de, es, ru)","Фильтр миров, право bypass, публичный API, дополнение для PlaceholderAPI и WorldGuard"],
- h_inst:"Установка",inst:["Скачайте jar для своей платформы из последнего релиза.","Paper: в <code>plugins/</code>. Fabric: в <code>mods/</code> (рекомендуется Mod Menu).","Paper: откройте меню командой <code>/tntopt</code>."],
- h_bench:"Бенчмарк",bench_p:"Измерьте на своей местности командой <code>/tntopt bench</code> (работает и из консоли: <code>tntopt bench &lt;мир&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt;</code>). Дымовой тест CI выводит такую же таблицу в сводке.",
- t_alg:"Алгоритм",t_crater:"Кратер",t_reads:"Обращения к миру",c_van:"эталон",r_van:"база",c_ray:"идентичен vanilla",r_ray:"намного ниже (измерьте сами)",c_wave:"близкий, не идентичный (мощность ≤ 5)",r_wave:"самые низкие",
- bench_note:"Цифры намеренно не приводятся: они сильно зависят от местности и мощности — запустите бенчмарк сами.",
- h_status:"Статус",status:"Основная цель — Paper 26.1.2. Сборки Fabric, старых версий, Folia, NeoForge и Forge экспериментальные. Что проверено — см. журнал изменений.",changelog:"Журнал изменений",dl:"Последние релизы"}
+en:{
+ nav:["Lab","Features","How","Platforms","Install","Integrations","FAQ"],
+ h1a:"Boom.",h1b:"Without the lag.",lead:"Kaboomless replaces vanilla's expensive explosion maths with a far cheaper engine. Same craters, no cancelled blasts — just a server that keeps its TPS when the TNT starts flying.",cta1:"Download",cta2:"Try the Explosion Lab",
+ chips:[["check","Vanilla-identical craters"],["bolt","Nothing is cancelled"],["globe","5 languages"],["gauge","Adapts to your TPS"]],
+ lab_e:"Interactive",lab_h:"The Explosion Lab",lab_s:"A tiny 2D model of what the engine does. Click the world to place a blast, then compare how many times each approach has to look at a block.",lab_hint:"click to detonate",lab_pow:"Blast power",lab_van:"Vanilla view",lab_cache:"Ray cache view",lab_rv:"World reads — vanilla",lab_rc:"World reads — ray cache",lab_cr:"Crater (blocks)",lab_boom:"Detonate",lab_re:"New terrain",lab_note:"Toy 2D model for intuition. The real engine is 3D; measure your own server with /tntopt bench — no numbers are quoted on purpose.",
+ same_ok:"Identical crater ✓",saved:"fewer reads",heat:"Brighter = read more often",
+ f_e:"Why Kaboomless",f_h:"Built to be boring in the best way",f_s:"It should never change how your game feels — only how much it costs.",
+ feats:[["shield","Vanilla-accurate","RAY_CACHE produces the exact same crater as vanilla — it is verified by fuzz tests against the vanilla algorithm."],["bolt","Cheaper, not weaker","The same rays, but every block is looked up once instead of dozens of times. Explosions are never cancelled."],["layers","Merge & group","Identical TNT is merged; dense blasts are grouped and their knockback summed; block removal is time-budgeted."],["gauge","Self-tuning","Limits relax and tighten automatically with the server's TPS, so it works on a potato and on a monster alike."],["sliders","Settings in-game","A full chest GUI on Paper, a config screen on Fabric. Presets for survival, cannon and server use."],["globe","Speaks your language","English, Türkçe, Deutsch, Español, Русский — messages follow each player's client language."],["cube","Per-world control","Whitelist or blacklist worlds, and give trusted players a bypass permission for the plain vanilla path."],["plug","Open integrations","Public API, PlaceholderAPI placeholders and a WorldGuard region flag in an optional add-on."]],
+ how_e:"Under the hood",how_h:"Four ideas, one explosion",
+ steps:[["Ray cache","A vanilla explosion casts ~1,300 rays and re-reads the same blocks over and over. We cache each lookup, so the answer stays identical while the work collapses."],["Wavefront","For small blasts a wavefront sweep is faster still. Its crater is close but not identical, so it is only picked automatically at low power."],["Merge & group","Stacks of identical TNT become one calculation with summed knockback. Dense bursts are queued and spread over ticks."],["Adapt","A scale factor follows the server's TPS. Healthy server: full fidelity. Struggling server: tighter limits, never cancelled blasts."]],
+ algh:["Algorithm","Crater","Cost","Picked when"],algr:[["VANILLA","reference","highest","off / comparison"],["RAY_CACHE","identical","low","default for large blasts"],["WAVEFRONT","close","lowest","automatic, power ≤ 5"]],
+ p_e:"Platforms",p_h:"Where it runs",p_s:"Paper on 26.1.2 is the primary target. Everything else is honest about its status.",
+ plats:[["Paper","26.1.2","main","Full feature set: engine, merging, grouping, GUI, API."],["Fabric","26.1.2","main","Engine, merging, config screen. Optional experimental block/explosion spreading."],["Paper 1.21.x","older","exp","Compatibility builds, not field-verified."],["Folia","","exp","Lean engine only."],["NeoForge","26.1.2","exp","Builds in CI, not field-verified."],["Forge","26.1.2","exp","Builds in CI, not field-verified."]],
+ main:"Primary",exp:"Experimental",
+ i_e:"Install",i_h:"Up and running in a minute",tabsT:["Paper","Fabric","NeoForge / Forge"],
+ isteps:[["Download the Paper jar from the latest release.","Drop it into <code class='k'>plugins/</code> and start the server.","Open the menu with <code class='k'>/tntopt</code> (alias <code class='k'>/kaboomless</code>)."],["Download the Fabric jar from the latest release.","Drop it into <code class='k'>mods/</code> (Mod Menu is recommended).","Settings live in <code class='k'>config/tntoptimizer.json</code>."],["Download the jar for your loader.","Drop it into <code class='k'>mods/</code>.","Edit <code class='k'>config/tntoptimizer.json</code>; these builds are experimental."]],
+ cmd_h:"Commands & permissions",cmds:[["/tntopt","settings menu"],["/tntopt stats","live counters"],["/tntopt bench","measure on your terrain"],["/tntopt worlds","world filter"],["/tntopt lang","switch language"],["tntoptimizer.admin","use the commands"],["tntoptimizer.bypass","vanilla path for TNT they ignite"]],
+ cfg_h:"A taste of config.yml",
+ int_e:"Integrations",int_h:"Plays nicely with others",int_s:"Everything here ships as an optional add-on jar, so the main plugin stays dependency-free.",papi_h:"PlaceholderAPI",papi_s:"Click a placeholder to copy it.",wg_h:"WorldGuard flag",wg_s:"deny = vanilla explosions inside that region.",api_h:"Developer API",
+ q_e:"FAQ",q_h:"Good questions",
+ faqs:[["Does it change how explosions look or behave?","RAY_CACHE gives the same crater as vanilla. WAVEFRONT (small blasts only) is close but not identical. Nothing is ever cancelled."],["Why are there no benchmark numbers here?","Because they depend on terrain and power. Run /tntopt bench on your own server — the CI also prints the table for every build."],["Is it safe to try on my server?","Paper 26.1.2 and Fabric 26.1.2 are the primary targets and are smoke-tested in CI. Back up first, as with any plugin."],["I used the old name (TNT Optimizer)?","Delete the old jar. On Paper the old settings folder is imported once automatically. Commands and permissions are unchanged."],["Does it work with WorldGuard and PlaceholderAPI?","Yes, through the optional Integrations add-on jar."],["Which languages are supported?","English, Turkish, German, Spanish and Russian."]],
+ d_e:"Download",d_h:"Get Kaboomless",d_s:"Latest builds, fetched live from GitHub releases.",d_none:"Open releases",d_load:"Loading…",d_paper:"Paper plugin",d_fabric:"Fabric mod",
+ foot:"Boom. Without the lag.",chlog:"Changelog",issues:"Issues"},
+tr:{
+ nav:["Lab","Özellikler","Nasıl","Platformlar","Kurulum","Entegrasyon","SSS"],
+ h1a:"Patlasın.",h1b:"Lag olmadan.",lead:"Kaboomless, vanilla'nın pahalı patlama hesabını çok daha ucuz bir motorla değiştirir. Aynı kraterler, iptal edilen patlama yok — TNT'ler uçuşurken sunucunun TPS'i yerinde kalır.",cta1:"İndir",cta2:"Patlama Laboratuvarını dene",
+ chips:[["check","Vanilla ile aynı kraterler"],["bolt","Hiçbir şey iptal edilmez"],["globe","5 dil"],["gauge","TPS'ine uyum sağlar"]],
+ lab_e:"Etkileşimli",lab_h:"Patlama Laboratuvarı",lab_s:"Motorun yaptığının minik 2B modeli. Dünyaya tıklayıp patlama koy, sonra iki yaklaşımın bir bloğa kaç kez baktığını karşılaştır.",lab_hint:"patlatmak için tıkla",lab_pow:"Patlama gücü",lab_van:"Vanilla görünümü",lab_cache:"Işın önbelleği",lab_rv:"Dünya okuması — vanilla",lab_rc:"Dünya okuması — ışın önbelleği",lab_cr:"Krater (blok)",lab_boom:"Patlat",lab_re:"Yeni arazi",lab_note:"Sezgi için oyuncak 2B model. Gerçek motor 3B; kendi sunucunda /tntopt bench ile ölç — bilerek sayı verilmiyor.",
+ same_ok:"Birebir aynı krater ✓",saved:"daha az okuma",heat:"Daha parlak = daha çok okundu",
+ f_e:"Neden Kaboomless",f_h:"En iyi anlamda sıkıcı olacak şekilde yapıldı",f_s:"Oyunun hissini asla değiştirmemeli — yalnızca maliyetini.",
+ feats:[["shield","Vanilla kadar doğru","RAY_CACHE vanilla ile birebir aynı krateri üretir; vanilla algoritmasına karşı fuzz testleriyle doğrulanır."],["bolt","Ucuz, zayıf değil","Aynı ışınlar, ama her blok onlarca kez yerine bir kez okunur. Patlamalar asla iptal edilmez."],["layers","Birleştir ve grupla","Özdeş TNT'ler birleşir; yoğun patlamalar gruplanır ve itmeler toplanır; blok kaldırma zaman bütçelidir."],["gauge","Kendini ayarlar","Sınırlar sunucu TPS'ine göre kendiliğinden gevşer ve sıkılaşır; hem zayıf hem güçlü makinede çalışır."],["sliders","Oyun içi ayar","Paper'da tam sandık menüsü, Fabric'te ayar ekranı. Hayatta kalma, top ve sunucu için hazır ayarlar."],["globe","Senin dilinde","English, Türkçe, Deutsch, Español, Русский — mesajlar her oyuncunun istemci diline uyar."],["cube","Dünya bazlı kontrol","Dünyaları beyaz/kara listeye al, güvenilir oyunculara düz vanilla yolu için bypass yetkisi ver."],["plug","Açık entegrasyonlar","Genel API, PlaceholderAPI yer tutucuları ve WorldGuard bölge bayrağı isteğe bağlı ek eklentide."]],
+ how_e:"Kaputun altında",how_h:"Dört fikir, tek patlama",
+ steps:[["Işın önbelleği","Vanilla patlaması ~1.300 ışın atar ve aynı blokları tekrar tekrar okur. Her sorguyu önbelleğe alırız; sonuç aynı kalır, iş çöker."],["Dalga cephesi","Küçük patlamalarda dalga süpürmesi daha da hızlıdır. Krateri yakındır ama birebir değil; bu yüzden yalnızca düşük güçte otomatik seçilir."],["Birleştir ve grupla","Özdeş TNT yığınları toplanmış itmeyle tek hesap olur. Yoğun patlamalar kuyruğa alınıp tick'lere yayılır."],["Uyum","Bir ölçek faktörü sunucu TPS'ini izler. Sağlıklı sunucu: tam doğruluk. Zorlanan sunucu: daha sıkı sınırlar, asla iptal yok."]],
+ algh:["Algoritma","Krater","Maliyet","Ne zaman"],algr:[["VANILLA","referans","en yüksek","kapalı / karşılaştırma"],["RAY_CACHE","birebir aynı","düşük","büyük patlamalarda varsayılan"],["WAVEFRONT","yakın","en düşük","otomatik, güç ≤ 5"]],
+ p_e:"Platformlar",p_h:"Nerede çalışır",p_s:"Ana hedef Paper 26.1.2. Diğerleri durumları konusunda dürüst.",
+ plats:[["Paper","26.1.2","main","Tüm özellikler: motor, birleştirme, gruplama, menü, API."],["Fabric","26.1.2","main","Motor, birleştirme, ayar ekranı. İsteğe bağlı deneysel blok/patlama yayma."],["Paper 1.21.x","eski","exp","Uyumluluk derlemeleri, sahada doğrulanmadı."],["Folia","","exp","Yalın motor."],["NeoForge","26.1.2","exp","CI'da derlenir, sahada doğrulanmadı."],["Forge","26.1.2","exp","CI'da derlenir, sahada doğrulanmadı."]],
+ main:"Ana hedef",exp:"Deneysel",
+ i_e:"Kurulum",i_h:"Bir dakikada hazır",tabsT:["Paper","Fabric","NeoForge / Forge"],
+ isteps:[["Son release'ten Paper jar'ını indir.","<code class='k'>plugins/</code> klasörüne at ve sunucuyu başlat.","Menüyü <code class='k'>/tntopt</code> ile aç (takma ad <code class='k'>/kaboomless</code>)."],["Son release'ten Fabric jar'ını indir.","<code class='k'>mods/</code> klasörüne at (Mod Menu önerilir).","Ayarlar <code class='k'>config/tntoptimizer.json</code> içinde."],["Yükleyicin için jar'ı indir.","<code class='k'>mods/</code> klasörüne at.","<code class='k'>config/tntoptimizer.json</code> dosyasını düzenle; bu derlemeler deneyseldir."]],
+ cmd_h:"Komutlar ve yetkiler",cmds:[["/tntopt","ayar menüsü"],["/tntopt stats","canlı sayaçlar"],["/tntopt bench","arazinde ölç"],["/tntopt worlds","dünya filtresi"],["/tntopt lang","dil değiştir"],["tntoptimizer.admin","komutları kullanma"],["tntoptimizer.bypass","tutuşturduğu TNT vanilla yolundan gider"]],
+ cfg_h:"config.yml'den bir tat",
+ int_e:"Entegrasyonlar",int_h:"Diğerleriyle uyumlu",int_s:"Hepsi isteğe bağlı ek jar olarak gelir; ana eklenti bağımlılıksız kalır.",papi_h:"PlaceholderAPI",papi_s:"Kopyalamak için bir yer tutucuya tıkla.",wg_h:"WorldGuard bayrağı",wg_s:"deny = o bölgede vanilla patlama.",api_h:"Geliştirici API'si",
+ q_e:"SSS",q_h:"Güzel sorular",
+ faqs:[["Patlamaların görünüşünü veya davranışını değiştirir mi?","RAY_CACHE vanilla ile aynı krateri verir. WAVEFRONT (yalnızca küçük patlamalar) yakındır ama birebir değil. Hiçbir şey iptal edilmez."],["Neden burada benchmark sayısı yok?","Çünkü araziye ve güce bağlı. Kendi sunucunda /tntopt bench çalıştır — CI da her derleme için tabloyu basar."],["Sunucumda denemek güvenli mi?","Paper 26.1.2 ve Fabric 26.1.2 ana hedeflerdir ve CI'da duman testinden geçer. Her eklentide olduğu gibi önce yedek al."],["Eski adı (TNT Optimizer) kullanıyordum?","Eski jar'ı sil. Paper'da eski ayar klasörü bir kez otomatik içe aktarılır. Komutlar ve yetkiler değişmedi."],["WorldGuard ve PlaceholderAPI ile çalışır mı?","Evet, isteğe bağlı Entegrasyonlar ek jar'ı ile."],["Hangi diller destekleniyor?","İngilizce, Türkçe, Almanca, İspanyolca ve Rusça."]],
+ d_e:"İndir",d_h:"Kaboomless'i edin",d_s:"GitHub release'lerinden canlı çekilen son sürümler.",d_none:"Release'leri aç",d_load:"Yükleniyor…",d_paper:"Paper eklentisi",d_fabric:"Fabric modu",
+ foot:"Patlasın. Lag olmadan.",chlog:"Değişiklik günlüğü",issues:"Sorunlar"},
+de:{
+ nav:["Labor","Funktionen","Technik","Plattformen","Installation","Integration","FAQ"],
+ h1a:"Bumm.",h1b:"Ohne Lag.",lead:"Kaboomless ersetzt die teure Explosionsrechnung von Vanilla durch eine viel günstigere Engine. Gleiche Krater, keine abgebrochenen Explosionen — dein Server hält seine TPS, wenn das TNT fliegt.",cta1:"Herunterladen",cta2:"Explosionslabor testen",
+ chips:[["check","Vanilla-identische Krater"],["bolt","Nichts wird abgebrochen"],["globe","5 Sprachen"],["gauge","Passt sich der TPS an"]],
+ lab_e:"Interaktiv",lab_h:"Das Explosionslabor",lab_s:"Ein winziges 2D-Modell dessen, was die Engine tut. Klicke in die Welt und vergleiche, wie oft jeder Ansatz einen Block ansehen muss.",lab_hint:"klicken zum Zünden",lab_pow:"Sprengkraft",lab_van:"Vanilla-Ansicht",lab_cache:"Strahl-Cache",lab_rv:"Weltzugriffe — Vanilla",lab_rc:"Weltzugriffe — Strahl-Cache",lab_cr:"Krater (Blöcke)",lab_boom:"Zünden",lab_re:"Neues Gelände",lab_note:"Spielzeug-2D-Modell zur Anschauung. Die echte Engine ist 3D; miss deinen Server mit /tntopt bench — absichtlich keine Zahlen.",
+ same_ok:"Identischer Krater ✓",saved:"weniger Zugriffe",heat:"Heller = öfter gelesen",
+ f_e:"Warum Kaboomless",f_h:"Gebaut, um im besten Sinne langweilig zu sein",f_s:"Es soll nie ändern, wie sich das Spiel anfühlt — nur, was es kostet.",
+ feats:[["shield","Vanilla-genau","RAY_CACHE erzeugt exakt denselben Krater wie Vanilla — per Fuzz-Tests gegen den Vanilla-Algorithmus geprüft."],["bolt","Billiger, nicht schwächer","Dieselben Strahlen, aber jeder Block wird einmal statt dutzendfach abgefragt. Explosionen werden nie abgebrochen."],["layers","Verschmelzen & gruppieren","Identisches TNT wird verschmolzen; dichte Explosionen gruppiert, Rückstoß summiert; Blockentfernung zeitbudgetiert."],["gauge","Selbstregelnd","Grenzen lockern und verschärfen sich automatisch mit der Server-TPS."],["sliders","Einstellungen im Spiel","Volles Truhen-Menü auf Paper, Konfigurationsbildschirm auf Fabric. Presets für Survival, Kanonen und Server."],["globe","Spricht deine Sprache","English, Türkçe, Deutsch, Español, Русский — Nachrichten folgen der Client-Sprache."],["cube","Kontrolle pro Welt","Welten per Whitelist/Blacklist, Bypass-Recht für Vertrauenspersonen mit reinem Vanilla-Pfad."],["plug","Offene Integrationen","Öffentliche API, PlaceholderAPI-Platzhalter und WorldGuard-Flag in einem optionalen Zusatz."]],
+ how_e:"Unter der Haube",how_h:"Vier Ideen, eine Explosion",
+ steps:[["Strahl-Cache","Eine Vanilla-Explosion schickt ~1.300 Strahlen und liest dieselben Blöcke immer wieder. Wir cachen jede Abfrage: Ergebnis identisch, Aufwand bricht ein."],["Wellenfront","Bei kleinen Explosionen ist ein Wellenfront-Durchlauf noch schneller. Der Krater ist ähnlich, aber nicht identisch — daher nur bei geringer Stärke automatisch."],["Verschmelzen & gruppieren","Stapel identischen TNTs werden eine Rechnung mit summiertem Rückstoß. Dichte Schübe werden auf Ticks verteilt."],["Anpassen","Ein Skalierungsfaktor folgt der TPS. Gesunder Server: volle Genauigkeit. Angeschlagener Server: engere Grenzen, nie abgebrochen."]],
+ algh:["Algorithmus","Krater","Kosten","Wann"],algr:[["VANILLA","Referenz","am höchsten","aus / Vergleich"],["RAY_CACHE","identisch","niedrig","Standard bei großen Explosionen"],["WAVEFRONT","ähnlich","am niedrigsten","automatisch, Stärke ≤ 5"]],
+ p_e:"Plattformen",p_h:"Wo es läuft",p_s:"Paper 26.1.2 ist das Hauptziel. Alles andere benennt seinen Status ehrlich.",
+ plats:[["Paper","26.1.2","main","Voller Umfang: Engine, Verschmelzen, Gruppieren, Menü, API."],["Fabric","26.1.2","main","Engine, Verschmelzen, Konfigurationsbildschirm. Optionales experimentelles Verteilen."],["Paper 1.21.x","älter","exp","Kompatibilitäts-Builds, nicht praxisgeprüft."],["Folia","","exp","Nur schlanke Engine."],["NeoForge","26.1.2","exp","Baut in CI, nicht praxisgeprüft."],["Forge","26.1.2","exp","Baut in CI, nicht praxisgeprüft."]],
+ main:"Hauptziel",exp:"Experimentell",
+ i_e:"Installation",i_h:"In einer Minute startklar",tabsT:["Paper","Fabric","NeoForge / Forge"],
+ isteps:[["Lade das Paper-JAR vom neuesten Release.","Lege es in <code class='k'>plugins/</code> und starte den Server.","Öffne das Menü mit <code class='k'>/tntopt</code> (Alias <code class='k'>/kaboomless</code>)."],["Lade das Fabric-JAR vom neuesten Release.","Lege es in <code class='k'>mods/</code> (Mod Menu empfohlen).","Einstellungen: <code class='k'>config/tntoptimizer.json</code>."],["Lade das JAR für deinen Loader.","Lege es in <code class='k'>mods/</code>.","Bearbeite <code class='k'>config/tntoptimizer.json</code>; diese Builds sind experimentell."]],
+ cmd_h:"Befehle & Rechte",cmds:[["/tntopt","Einstellungsmenü"],["/tntopt stats","Live-Zähler"],["/tntopt bench","auf deinem Gelände messen"],["/tntopt worlds","Weltfilter"],["/tntopt lang","Sprache wechseln"],["tntoptimizer.admin","Befehle nutzen"],["tntoptimizer.bypass","gezündetes TNT nimmt den Vanilla-Pfad"]],
+ cfg_h:"Ein Vorgeschmack auf config.yml",
+ int_e:"Integrationen",int_h:"Verträgt sich mit anderen",int_s:"Alles kommt als optionales Zusatz-JAR; das Hauptplugin bleibt abhängigkeitsfrei.",papi_h:"PlaceholderAPI",papi_s:"Klicke einen Platzhalter, um ihn zu kopieren.",wg_h:"WorldGuard-Flag",wg_s:"deny = Vanilla-Explosionen in dieser Region.",api_h:"Entwickler-API",
+ q_e:"FAQ",q_h:"Gute Fragen",
+ faqs:[["Ändert es Aussehen oder Verhalten von Explosionen?","RAY_CACHE liefert denselben Krater wie Vanilla. WAVEFRONT (nur kleine Explosionen) ist ähnlich, aber nicht identisch. Nichts wird abgebrochen."],["Warum gibt es hier keine Benchmark-Zahlen?","Weil sie von Gelände und Stärke abhängen. Führe /tntopt bench auf deinem Server aus — die CI gibt die Tabelle für jeden Build aus."],["Ist es sicher, es auf meinem Server zu testen?","Paper 26.1.2 und Fabric 26.1.2 sind Hauptziele und werden in der CI per Smoke-Test geprüft. Wie bei jedem Plugin: erst ein Backup."],["Ich nutzte den alten Namen (TNT Optimizer)?","Lösche das alte JAR. Auf Paper wird der alte Einstellungsordner einmalig importiert. Befehle und Rechte sind unverändert."],["Funktioniert es mit WorldGuard und PlaceholderAPI?","Ja, über das optionale Integrations-Zusatz-JAR."],["Welche Sprachen gibt es?","Englisch, Türkisch, Deutsch, Spanisch und Russisch."]],
+ d_e:"Download",d_h:"Hol dir Kaboomless",d_s:"Neueste Builds, live aus den GitHub-Releases.",d_none:"Releases öffnen",d_load:"Lädt…",d_paper:"Paper-Plugin",d_fabric:"Fabric-Mod",
+ foot:"Bumm. Ohne Lag.",chlog:"Changelog",issues:"Issues"},
+es:{
+ nav:["Lab","Funciones","Cómo","Plataformas","Instalar","Integraciones","FAQ"],
+ h1a:"Boom.",h1b:"Sin lag.",lead:"Kaboomless reemplaza el costoso cálculo de explosiones de vanilla por un motor mucho más barato. Mismos cráteres, ninguna explosión cancelada: tu servidor mantiene sus TPS cuando vuela el TNT.",cta1:"Descargar",cta2:"Probar el Laboratorio",
+ chips:[["check","Cráteres idénticos a vanilla"],["bolt","Nada se cancela"],["globe","5 idiomas"],["gauge","Se adapta a tus TPS"]],
+ lab_e:"Interactivo",lab_h:"El Laboratorio de Explosiones",lab_s:"Un diminuto modelo 2D de lo que hace el motor. Haz clic en el mundo y compara cuántas veces cada método debe mirar un bloque.",lab_hint:"clic para detonar",lab_pow:"Potencia",lab_van:"Vista vanilla",lab_cache:"Caché de rayos",lab_rv:"Lecturas del mundo — vanilla",lab_rc:"Lecturas del mundo — caché de rayos",lab_cr:"Cráter (bloques)",lab_boom:"Detonar",lab_re:"Nuevo terreno",lab_note:"Modelo 2D de juguete para intuir. El motor real es 3D; mide tu servidor con /tntopt bench — a propósito no hay cifras.",
+ same_ok:"Cráter idéntico ✓",saved:"menos lecturas",heat:"Más brillante = más leído",
+ f_e:"Por qué Kaboomless",f_h:"Hecho para ser aburrido, en el mejor sentido",f_s:"Nunca debe cambiar cómo se siente el juego, solo lo que cuesta.",
+ feats:[["shield","Fiel a vanilla","RAY_CACHE produce exactamente el mismo cráter que vanilla; verificado con pruebas fuzz contra el algoritmo vanilla."],["bolt","Más barato, no más débil","Los mismos rayos, pero cada bloque se consulta una vez en lugar de decenas. Las explosiones nunca se cancelan."],["layers","Fusiona y agrupa","El TNT idéntico se fusiona; las explosiones densas se agrupan y suman el empuje; la retirada de bloques tiene presupuesto de tiempo."],["gauge","Autoajustable","Los límites se aflojan y aprietan solos según los TPS del servidor."],["sliders","Ajustes en el juego","Menú de cofre completo en Paper, pantalla de configuración en Fabric. Presets para supervivencia, cañones y servidores."],["globe","Habla tu idioma","English, Türkçe, Deutsch, Español, Русский: los mensajes siguen el idioma del cliente."],["cube","Control por mundo","Mundos en lista blanca/negra y permiso bypass para jugadores de confianza con la ruta vanilla pura."],["plug","Integraciones abiertas","API pública, marcadores de PlaceholderAPI y bandera de WorldGuard en un complemento opcional."]],
+ how_e:"Bajo el capó",how_h:"Cuatro ideas, una explosión",
+ steps:[["Caché de rayos","Una explosión vanilla lanza ~1.300 rayos y relee los mismos bloques una y otra vez. Cacheamos cada consulta: resultado idéntico, trabajo mínimo."],["Frente de onda","En explosiones pequeñas un barrido de frente de onda es aún más rápido. Su cráter es cercano pero no idéntico, por eso solo se elige solo con poca potencia."],["Fusiona y agrupa","Las pilas de TNT idéntico son un solo cálculo con empuje sumado. Las ráfagas densas se encolan y reparten entre ticks."],["Adapta","Un factor de escala sigue los TPS. Servidor sano: fidelidad total. Servidor en apuros: límites más estrictos, jamás cancelaciones."]],
+ algh:["Algoritmo","Cráter","Coste","Cuándo"],algr:[["VANILLA","referencia","el más alto","apagado / comparación"],["RAY_CACHE","idéntico","bajo","por defecto en explosiones grandes"],["WAVEFRONT","cercano","el más bajo","automático, potencia ≤ 5"]],
+ p_e:"Plataformas",p_h:"Dónde funciona",p_s:"Paper 26.1.2 es el objetivo principal. Lo demás es sincero sobre su estado.",
+ plats:[["Paper","26.1.2","main","Todo: motor, fusión, agrupación, menú, API."],["Fabric","26.1.2","main","Motor, fusión, pantalla de configuración. Reparto experimental opcional."],["Paper 1.21.x","antiguo","exp","Compilaciones de compatibilidad, sin verificar en campo."],["Folia","","exp","Solo motor básico."],["NeoForge","26.1.2","exp","Compila en CI, sin verificar en campo."],["Forge","26.1.2","exp","Compila en CI, sin verificar en campo."]],
+ main:"Principal",exp:"Experimental",
+ i_e:"Instalar",i_h:"Listo en un minuto",tabsT:["Paper","Fabric","NeoForge / Forge"],
+ isteps:[["Descarga el jar de Paper de la última release.","Ponlo en <code class='k'>plugins/</code> e inicia el servidor.","Abre el menú con <code class='k'>/tntopt</code> (alias <code class='k'>/kaboomless</code>)."],["Descarga el jar de Fabric de la última release.","Ponlo en <code class='k'>mods/</code> (se recomienda Mod Menu).","Los ajustes están en <code class='k'>config/tntoptimizer.json</code>."],["Descarga el jar de tu loader.","Ponlo en <code class='k'>mods/</code>.","Edita <code class='k'>config/tntoptimizer.json</code>; estas compilaciones son experimentales."]],
+ cmd_h:"Comandos y permisos",cmds:[["/tntopt","menú de ajustes"],["/tntopt stats","contadores en vivo"],["/tntopt bench","medir en tu terreno"],["/tntopt worlds","filtro de mundos"],["/tntopt lang","cambiar idioma"],["tntoptimizer.admin","usar los comandos"],["tntoptimizer.bypass","su TNT usa la ruta vanilla"]],
+ cfg_h:"Un adelanto de config.yml",
+ int_e:"Integraciones",int_h:"Se lleva bien con todos",int_s:"Todo viene como jar complementario opcional; el plugin principal no tiene dependencias.",papi_h:"PlaceholderAPI",papi_s:"Haz clic en un marcador para copiarlo.",wg_h:"Bandera de WorldGuard",wg_s:"deny = explosiones vanilla dentro de esa región.",api_h:"API para desarrolladores",
+ q_e:"FAQ",q_h:"Buenas preguntas",
+ faqs:[["¿Cambia el aspecto o el comportamiento de las explosiones?","RAY_CACHE da el mismo cráter que vanilla. WAVEFRONT (solo explosiones pequeñas) es cercano pero no idéntico. Nada se cancela."],["¿Por qué no hay cifras de benchmark?","Porque dependen del terreno y la potencia. Ejecuta /tntopt bench en tu servidor; la CI también imprime la tabla de cada compilación."],["¿Es seguro probarlo en mi servidor?","Paper 26.1.2 y Fabric 26.1.2 son los objetivos principales y pasan pruebas de humo en CI. Haz copia antes, como con cualquier plugin."],["¿Usaba el nombre antiguo (TNT Optimizer)?","Borra el jar antiguo. En Paper la carpeta de ajustes antigua se importa una vez. Comandos y permisos no cambian."],["¿Funciona con WorldGuard y PlaceholderAPI?","Sí, mediante el jar complementario de Integraciones."],["¿Qué idiomas soporta?","Inglés, turco, alemán, español y ruso."]],
+ d_e:"Descarga",d_h:"Consigue Kaboomless",d_s:"Últimas compilaciones, obtenidas en vivo de las releases de GitHub.",d_none:"Abrir releases",d_load:"Cargando…",d_paper:"Plugin de Paper",d_fabric:"Mod de Fabric",
+ foot:"Boom. Sin lag.",chlog:"Registro de cambios",issues:"Incidencias"},
+ru:{
+ nav:["Лаб","Возможности","Принцип","Платформы","Установка","Интеграции","FAQ"],
+ h1a:"Бум.",h1b:"Без лагов.",lead:"Kaboomless заменяет дорогой расчёт взрывов vanilla гораздо более дешёвым движком. Те же кратеры, ни один взрыв не отменяется — сервер держит TPS, когда летит TNT.",cta1:"Скачать",cta2:"Попробовать лабораторию",
+ chips:[["check","Кратеры как в vanilla"],["bolt","Ничего не отменяется"],["globe","5 языков"],["gauge","Подстраивается под TPS"]],
+ lab_e:"Интерактив",lab_h:"Лаборатория взрывов",lab_s:"Крошечная 2D-модель того, что делает движок. Кликните по миру и сравните, сколько раз каждый подход смотрит на блок.",lab_hint:"клик — взорвать",lab_pow:"Мощность",lab_van:"Вид vanilla",lab_cache:"Кэш лучей",lab_rv:"Чтения мира — vanilla",lab_rc:"Чтения мира — кэш лучей",lab_cr:"Кратер (блоки)",lab_boom:"Взорвать",lab_re:"Новый ландшафт",lab_note:"Игрушечная 2D-модель для интуиции. Настоящий движок 3D; измерьте свой сервер через /tntopt bench — цифры намеренно не приводятся.",
+ same_ok:"Кратер идентичен ✓",saved:"меньше чтений",heat:"Ярче = читали чаще",
+ f_e:"Почему Kaboomless",f_h:"Создан быть скучным в лучшем смысле",f_s:"Он не должен менять ощущение игры — только её стоимость.",
+ feats:[["shield","Точность vanilla","RAY_CACHE даёт точно такой же кратер, как vanilla; проверено fuzz-тестами против алгоритма vanilla."],["bolt","Дешевле, не слабее","Те же лучи, но каждый блок запрашивается один раз, а не десятки. Взрывы никогда не отменяются."],["layers","Слияние и группировка","Одинаковый TNT сливается; плотные взрывы группируются, отбрасывание суммируется; удаление блоков ограничено по времени."],["gauge","Саморегулировка","Лимиты сами ослабляются и ужесточаются по TPS сервера."],["sliders","Настройки в игре","Полное меню-сундук на Paper, экран настроек на Fabric. Пресеты для выживания, пушек и серверов."],["globe","Говорит на вашем языке","English, Türkçe, Deutsch, Español, Русский — сообщения следуют языку клиента."],["cube","Контроль по мирам","Белый/чёрный список миров и право bypass для доверенных игроков с чистым путём vanilla."],["plug","Открытые интеграции","Публичный API, плейсхолдеры PlaceholderAPI и флаг WorldGuard в необязательном дополнении."]],
+ how_e:"Под капотом",how_h:"Четыре идеи, один взрыв",
+ steps:[["Кэш лучей","Взрыв vanilla пускает ~1300 лучей и снова и снова читает одни и те же блоки. Мы кэшируем каждый запрос: результат тот же, работа сокращается."],["Фронт волны","Для малых взрывов проход фронтом волны ещё быстрее. Кратер близкий, но не идентичный, поэтому выбирается автоматически лишь при малой мощности."],["Слияние и группировка","Стопки одинакового TNT — один расчёт с суммарным отбрасыванием. Плотные всплески ставятся в очередь и распределяются по тикам."],["Адаптация","Коэффициент масштаба следует за TPS. Здоровый сервер — полная точность. Сервер в беде — жёстче лимиты, но никаких отмен."]],
+ algh:["Алгоритм","Кратер","Стоимость","Когда"],algr:[["VANILLA","эталон","наивысшая","выкл. / сравнение"],["RAY_CACHE","идентичный","низкая","по умолчанию для больших взрывов"],["WAVEFRONT","близкий","наименьшая","автоматически, мощность ≤ 5"]],
+ p_e:"Платформы",p_h:"Где работает",p_s:"Основная цель — Paper 26.1.2. Об остальном честно сказано, в каком они статусе.",
+ plats:[["Paper","26.1.2","main","Всё: движок, слияние, группировка, меню, API."],["Fabric","26.1.2","main","Движок, слияние, экран настроек. Опциональное экспериментальное распределение."],["Paper 1.21.x","старые","exp","Сборки совместимости, не проверены на практике."],["Folia","","exp","Только упрощённый движок."],["NeoForge","26.1.2","exp","Собирается в CI, не проверена на практике."],["Forge","26.1.2","exp","Собирается в CI, не проверен на практике."]],
+ main:"Основная",exp:"Экспериментально",
+ i_e:"Установка",i_h:"Готово за минуту",tabsT:["Paper","Fabric","NeoForge / Forge"],
+ isteps:[["Скачайте jar для Paper из последнего релиза.","Положите в <code class='k'>plugins/</code> и запустите сервер.","Откройте меню командой <code class='k'>/tntopt</code> (псевдоним <code class='k'>/kaboomless</code>)."],["Скачайте jar для Fabric из последнего релиза.","Положите в <code class='k'>mods/</code> (рекомендуется Mod Menu).","Настройки: <code class='k'>config/tntoptimizer.json</code>."],["Скачайте jar для своего загрузчика.","Положите в <code class='k'>mods/</code>.","Правьте <code class='k'>config/tntoptimizer.json</code>; эти сборки экспериментальные."]],
+ cmd_h:"Команды и права",cmds:[["/tntopt","меню настроек"],["/tntopt stats","счётчики"],["/tntopt bench","замер на вашей местности"],["/tntopt worlds","фильтр миров"],["/tntopt lang","сменить язык"],["tntoptimizer.admin","использование команд"],["tntoptimizer.bypass","его TNT идёт путём vanilla"]],
+ cfg_h:"Кусочек config.yml",
+ int_e:"Интеграции",int_h:"Дружит с остальными",int_s:"Всё это — необязательные дополнительные jar; основной плагин остаётся без зависимостей.",papi_h:"PlaceholderAPI",papi_s:"Нажмите на плейсхолдер, чтобы скопировать.",wg_h:"Флаг WorldGuard",wg_s:"deny = взрывы vanilla в этом регионе.",api_h:"API для разработчиков",
+ q_e:"FAQ",q_h:"Хорошие вопросы",
+ faqs:[["Меняет ли он вид или поведение взрывов?","RAY_CACHE даёт тот же кратер, что и vanilla. WAVEFRONT (только малые взрывы) близок, но не идентичен. Ничего не отменяется."],["Почему здесь нет цифр бенчмарка?","Потому что они зависят от местности и мощности. Запустите /tntopt bench на своём сервере — CI тоже печатает таблицу для каждой сборки."],["Безопасно ли пробовать на моём сервере?","Paper 26.1.2 и Fabric 26.1.2 — основные цели, проходят дымовые тесты в CI. Как с любым плагином — сначала бэкап."],["Я использовал старое имя (TNT Optimizer)?","Удалите старый jar. На Paper старая папка настроек импортируется один раз. Команды и права не изменились."],["Работает ли с WorldGuard и PlaceholderAPI?","Да, через необязательный jar «Интеграции»."],["Какие языки поддерживаются?","Английский, турецкий, немецкий, испанский и русский."]],
+ d_e:"Скачать",d_h:"Получить Kaboomless",d_s:"Последние сборки, подгружаются из релизов GitHub.",d_none:"Открыть релизы",d_load:"Загрузка…",d_paper:"Плагин Paper",d_fabric:"Мод Fabric",
+ foot:"Бум. Без лагов.",chlog:"Журнал изменений",issues:"Задачи"}
 };
-const names={en:"EN",tr:"TR",de:"DE",es:"ES",ru:"RU"};
-let cur=(localStorage.getItem("lang")||navigator.language||"en").slice(0,2);if(!T[cur])cur="en";
-// GitHub Pages adresinden sahip/depo çıkarılır: https://sahip.github.io/depo/
-const m=location.hostname.match(/^([^.]+)\.github\.io$/);const owner=m?m[1]:null;const repo=owner?location.pathname.split("/")[1]:null;
-const base=owner&&repo?`https://github.com/${owner}/${repo}`:"https://github.com";
-function render(){
-  const t=T[cur];document.documentElement.lang=cur;
-  document.querySelectorAll("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(v!==undefined)e.innerHTML=v});
-  document.querySelectorAll("[data-i-list]").forEach(e=>{e.innerHTML=t[e.dataset.iList].map(x=>"<li>"+x+"</li>").join("")});
-  document.getElementById("dl").innerHTML=`<a class="btn" href="${base}/releases">${t.dl}</a>`;
-  document.getElementById("repo").href=base;document.getElementById("chlog").href=base+"/blob/main/CHANGELOG.md";
-  document.getElementById("lang").innerHTML=Object.keys(T).map(k=>`<button class="${k===cur?"on":""}" data-k="${k}">${names[k]}</button>`).join("");
-  document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{cur=b.dataset.k;localStorage.setItem("lang",cur);render()});
+const CFG=`# Kaboomless — config.yml (excerpt)
+enabled: true
+engine: true
+preset: balanced          # survival | cannon | server | balanced
+language: auto            # auto | en | tr | de | es | ru
+
+worlds:
+  mode: blacklist         # blacklist = listed worlds are vanilla
+  list: []
+
+respect-gamerules: true   # honor doTileDrops / tntExplosionDropDecay
+update-check:
+  enabled: false
+  repo: ""                # "owner/repository"`;
+const APIC=`TntOptimizerApi api = Bukkit.getServicesManager()
+    .load(TntOptimizerApi.class);
+if (api != null) {
+    double tps   = api.getTps();
+    float  scale = api.getScale();   // 0.0 – 1.0
+    boolean on   = api.isActive(world);
+    // true = vanilla path at that location
+    api.addExemption(loc -> myRegions.contains(loc));
+}`;
+const PAPI=["scale","tps","fast","grouped","merged","deferred","removed","queue","tracked"];
+
+/* ================= Genel yardımcılar ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const m=location.hostname.match(/^([^.]+)\.github\.io$/);
+const qs=new URLSearchParams(location.search);
+let repoSlug=qs.get("repo")||(m?`${m[1]}/${location.pathname.split("/")[1]||""}`:"");
+const ghBase=/^[\w.-]+\/[\w.-]+$/.test(repoSlug)?`https://github.com/${repoSlug}`:"https://github.com";
+let cur=localStorage.getItem("kb-lang")||(navigator.language||"en").slice(0,2);if(!T[cur])cur="en";
+let theme=localStorage.getItem("kb-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+let tab=0,mode="vanilla";
+
+/* ================= LAB ÇEKİRDEĞİ (saf fonksiyonlar; testlenir) ================= */
+//LAB-CORE-START
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const W=56,H=30;
+const RES={air:0,dirt:.5,stone:1.5,ore:3,deep:6,obs:1200};
+function makeWorld(seed){
+  const r=mulberry(seed),g=new Array(W*H).fill("air");
+  const ph=r()*6.28,ph2=r()*6.28;
+  for(let x=0;x<W;x++){
+    const s=Math.round(10+3*Math.sin(x*.19+ph)+2*Math.sin(x*.47+ph2));
+    for(let y=s;y<H;y++){
+      const d=y-s;let t=d<3?"dirt":(y>H-5?"deep":"stone");
+      if(t==="stone"&&r()<.045)t="ore";
+      if(t==="stone"&&r()<.012)t="obs";
+      g[y*W+x]=t;
+    }
+  }
+  for(let c=0;c<5;c++){const cx=r()*W,cy=16+r()*9,rad=2+r()*3;
+    for(let y=0;y<H-3;y++)for(let x=0;x<W;x++)if(Math.hypot(x-cx,(y-cy)*1.4)<rad&&g[y*W+x]!=="air")g[y*W+x]="air";}
+  return g;
 }
-render();
+/* Vanilla biçimi: her adımda dünyayı oku (okuma++), dirençle zayıfla, 0.225 sabit azalma. */
+function castRays(read,cx,cy,power,seed,onRead){
+  const N=140,r=mulberry(seed),out=new Set();
+  for(let k=0;k<N;k++){
+    const a=k/N*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);
+    let f=power*(.7+r()*.6),x=cx,y=cy;
+    for(;f>0;f-=.22500001){
+      const ix=Math.floor(x),iy=Math.floor(y);
+      if(ix<0||iy<0||ix>=W||iy>=H)break;
+      const i=iy*W+ix,t=read(i);
+      if(onRead)onRead(i);
+      if(t!=="air"){f-=(RES[t]+.3)*.3;if(f>0)out.add(i);}
+      x+=dx*.3;y+=dy*.3;
+    }
+  }
+  return out;
+}
+/** İki yaklaşımı AYNI ışınlarla çalıştırır: sonuçların aynı olduğunu gerçekten karşılaştırır. */
+function explode2D(g,cx,cy,power,seed){
+  const heat=new Map();let vanillaReads=0;
+  const a=castRays(i=>g[i],cx,cy,power,seed,i=>{vanillaReads++;heat.set(i,(heat.get(i)||0)+1)});
+  const cache=new Map();let cachedReads=0;
+  const b=castRays(i=>{if(cache.has(i))return cache.get(i);cachedReads++;const v=g[i];cache.set(i,v);return v},cx,cy,power,seed,null);
+  let same=a.size===b.size;if(same)for(const i of a)if(!b.has(i)){same=false;break}
+  return{destroyed:[...a],vanillaReads,cachedReads,heat,same};
+}
+//LAB-CORE-END
+
+/* ================= Çizim: Lab ================= */
+const COL={air:["#0d1520","#0a111a"],dirt:["#8a5a35","#7a4d2c"],stone:["#7b8089","#6c717a"],ore:["#c9a24a","#b78f3b"],deep:["#3d4350","#343a46"],obs:["#2a1646","#1f0f36"]};
+const lab=$("#labc"),lx=lab.getContext("2d"),CS=lab.width/W;
+let world=makeWorld(7),seedBase=7,anim=null,parts=[],lastRes=null,rafLab=0;
+const hash=(i)=>((i*2654435761)>>>0)/4294967296;
+function sky(y){return y<6?"#101c2e":"#0e1827"}
+function drawLab(now){
+  const t=anim?now-anim.t0:1e9;
+  const gone=anim?anim.delay:null;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x;let ty=world[i];
+    if(gone&&gone.has(i)&&t>=gone.get(i)){ty="air"}
+    const surfaceAir=ty==="air";
+    let c;
+    if(surfaceAir){c=sky(y)} else {c=COL[ty][hash(i)>.5?0:1]}
+    lx.fillStyle=c;lx.fillRect(x*CS,y*CS,CS,CS);
+    if(!surfaceAir){lx.fillStyle="rgba(0,0,0,.16)";lx.fillRect(x*CS,y*CS+CS-2,CS,2);lx.fillStyle="rgba(255,255,255,.05)";lx.fillRect(x*CS,y*CS,CS,2);
+      if(ty==="ore"){lx.fillStyle="#ffe39a";lx.fillRect(x*CS+4,y*CS+4,3,3);lx.fillRect(x*CS+9,y*CS+8,3,3)}}
+  }
+  if(lastRes){ // okuma yoğunluğu katmanı
+    for(const [i,n] of lastRes.heat){
+      const x=i%W,y=(i/W)|0;
+      if(mode==="vanilla"){lx.fillStyle=`rgba(255,${Math.max(30,140-n*5)},40,${Math.min(.78,.16+Math.log2(1+n)/7)})`}
+      else{lx.fillStyle="rgba(61,220,151,.38)"}
+      lx.fillRect(x*CS,y*CS,CS,CS);
+    }
+  }
+  if(anim){ // flaş
+    const f=Math.max(0,1-t/380);
+    if(f>0){const g=lx.createRadialGradient(anim.cx*CS,anim.cy*CS,0,anim.cx*CS,anim.cy*CS,CS*(2+anim.power*1.2));
+      g.addColorStop(0,`rgba(255,240,190,${.9*f})`);g.addColorStop(1,"rgba(255,120,40,0)");lx.fillStyle=g;lx.fillRect(0,0,lab.width,lab.height)}
+  }
+  for(const p of parts){lx.globalAlpha=Math.max(0,p.l);lx.fillStyle=p.c;lx.fillRect(p.x,p.y,p.s,p.s)}
+  lx.globalAlpha=1;
+}
+function stepParts(dt){
+  for(const p of parts){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*1.3}
+  parts=parts.filter(p=>p.l>0);
+}
+let lastT=0;
+function loopLab(now){
+  const dt=Math.min(.05,(now-lastT)/1000||0.016);lastT=now;
+  stepParts(dt);drawLab(now);
+  if(anim&&now-anim.t0>anim.dur&&!parts.length){ // animasyon bitti: dünyayı kalıcı güncelle
+    for(const i of anim.delay.keys())world[i]="air";anim=null;
+  }
+  rafLab=requestAnimationFrame(loopLab);
+}
+function detonate(cx,cy){
+  if(anim){for(const i of anim.delay.keys())world[i]="air";anim=null}
+  const power=+$("#pow").value;
+  const res=explode2D(world,cx,cy,power,seedBase*131+Math.floor(cx*7+cy*13));
+  lastRes=res;
+  const delay=new Map();
+  for(const i of res.destroyed){const x=i%W,y=(i/W)|0;delay.set(i,Math.hypot(x+.5-cx,y+.5-cy)*38)}
+  anim={t0:performance.now(),cx,cy,power,delay,dur:Math.max(900,power*160)};
+  for(const i of res.destroyed){
+    const x=i%W,y=(i/W)|0,d=delay.get(i);
+    const n=1+(hash(i)>.5?1:0);
+    for(let k=0;k<n;k++){
+      const ang=Math.atan2(y+.5-cy,x+.5-cx)+(Math.random()-.5)*.8,sp=140+Math.random()*260;
+      const base=COL[world[i]]||COL.stone;
+      setTimeout(()=>{parts.push({x:(x+.5)*CS,y:(y+.5)*CS,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-120,s:3+Math.random()*4,l:.7+Math.random()*.4,c:base[0]})},d);
+    }
+  }
+  showStats(res);
+}
+function showStats(res){
+  const nf=new Intl.NumberFormat(cur);
+  $("#rv").textContent=nf.format(res.vanillaReads);$("#rc").textContent=nf.format(res.cachedReads);
+  $("#bv").style.width="100%";$("#bc").style.width=Math.max(2,res.cachedReads/res.vanillaReads*100)+"%";
+  $("#cr").textContent=nf.format(res.destroyed.length);
+  const saved=Math.round((1-res.cachedReads/res.vanillaReads)*100);
+  $("#same").textContent=(res.same?T[cur].same_ok:"≠")+" · −"+saved+"% "+T[cur].saved;
+}
+lab.addEventListener("pointerdown",e=>{
+  const r=lab.getBoundingClientRect();
+  const x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);
+  detonate(x+.5,y+.5);
+});
+$("#boom").onclick=()=>detonate(W/2,12+Math.floor(Math.random()*8)+.5);
+$("#reroll").onclick=()=>{seedBase=(seedBase*7+13)%100000;world=makeWorld(seedBase);anim=null;parts=[];lastRes=null;["rv","rc","cr"].forEach(k=>$("#"+k).textContent="–");$("#bv").style.width=$("#bc").style.width="0";$("#same").textContent=""};
+$("#pow").oninput=e=>$("#powv").textContent=e.target.value;
+$$("#seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;$$("#seg button").forEach(x=>x.classList.toggle("on",x===b))});
+
+/* ================= Hero arka planı ================= */
+(function(){
+  const c=$("#bg"),x=c.getContext("2d");let w,h,dpr,blocks=[],sp=[],last=0,next=0,vis=true;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);const r=c.getBoundingClientRect();w=c.width=r.width*dpr;h=c.height=r.height*dpr;
+    blocks=Array.from({length:Math.round(r.width/70)},()=>({x:Math.random()*w,y:Math.random()*h,s:(10+Math.random()*26)*dpr,v:(6+Math.random()*14)*dpr,a:.05+Math.random()*.1}))}
+  function burst(px,py){for(let i=0;i<46;i++){const a=Math.random()*6.28,v=(60+Math.random()*320)*dpr;sp.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,s:(2+Math.random()*4)*dpr,c:["#ffb02e","#ff6a2b","#ff2e7e"][i%3]})}}
+  function f(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+    if(vis){x.clearRect(0,0,w,h);
+      for(const b of blocks){b.y-=b.v*dt;if(b.y<-b.s)b.y=h+b.s;x.fillStyle=`rgba(255,120,60,${b.a})`;x.fillRect(b.x,b.y,b.s,b.s)}
+      if(!reduce&&t>next){burst(Math.random()*w,h*(.15+Math.random()*.5));next=t+1800+Math.random()*2200}
+      for(const p of sp){p.vy+=500*dpr*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*.9;x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s)}
+      x.globalAlpha=1;sp=sp.filter(p=>p.l>0&&sp.length<400)}
+    requestAnimationFrame(f)}
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+  addEventListener("resize",size);size();requestAnimationFrame(f);
+})();
+
+/* ================= Metinleri kur ================= */
+let rel=null;
+function copy(text,el){
+  const done=()=>{if(!el)return;const o=el.textContent;el.textContent="✓";setTimeout(()=>el.textContent=o,900)};
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(done).catch(()=>{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()});
+}
+function render(){
+  const t=T[cur];document.documentElement.lang=cur;document.documentElement.dataset.theme=theme;$("#lang").value=cur;$("#theme").textContent=theme==="dark"?"☾":"☀";
+  $$("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(v!==undefined)e.textContent=v});
+  const ids=["lab","features","how","platforms","install","integrations","faq"];
+  $("#links").innerHTML=ids.map((id,k)=>`<a href="#${id}">${t.nav[k]}</a>`).join("");
+  $("#chips").innerHTML=t.chips.map(c=>`<span class="chip">${svg(c[0])}${c[1]}</span>`).join("");
+  $("#feat").innerHTML=t.feats.map(f=>`<div class="card feat reveal"><div class="ico">${svg(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
+  $("#steps").innerHTML=t.steps.map(s=>`<div class="card step reveal"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  $("#algh").innerHTML=t.algh.map(h=>`<th>${h}</th>`).join("");
+  $("#algb").innerHTML=t.algr.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  $("#plat").innerHTML=t.plats.map(p=>`<div class="card plat reveal"><h3>${p[0]} <span class="tag ${p[2]}">${t[p[2]]}</span></h3><p class="ver">${p[1]}</p><p>${p[3]}</p></div>`).join("");
+  $("#tabs").innerHTML=t.tabsT.map((x,k)=>`<button class="${k===tab?"on":""}" data-k="${k}">${x}</button>`).join("");
+  $$("#tabs button").forEach(b=>b.onclick=()=>{tab=+b.dataset.k;render()});
+  $("#isteps").innerHTML=t.isteps[tab].map(x=>`<li>${x}</li>`).join("");
+  $("#cmds").innerHTML=t.cmds.map(c=>`<tr><td><code class="k">${c[0]}</code></td><td>${c[1]}</td></tr>`).join("");
+  $("#cfg").textContent=CFG;$("#apic").textContent=APIC;
+  $("#papi").innerHTML=PAPI.map(p=>`<code class="k">%tntopt_${p}%</code>`).join("");
+  $("#faqs").innerHTML=t.faqs.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
+  $$("code.k").forEach(c=>c.onclick=()=>{const txt=c.textContent;copy(txt,null);c.style.outline="2px solid var(--ok)";setTimeout(()=>c.style.outline="",600)});
+  $$(".copy").forEach(b=>b.onclick=()=>copy($("#"+b.dataset.copy).textContent,b));
+  $("#gh").href=$("#repo").href=ghBase;$("#chlog").href=ghBase+"/blob/main/CHANGELOG.md";$("#lic").href=ghBase+"/issues";
+  if(lastRes)showStats(lastRes);
+  renderDl();observe();
+}
+function renderDl(){
+  const t=T[cur],box=$("#dl");
+  const pick=pre=>rel&&rel.find(x=>x.tag_name&&x.tag_name.startsWith(pre));
+  const card=(title,r)=>{
+    if(!r)return`<div class="card"><h3>${title}</h3><p class="ver">${rel===null?"":t.d_load}</p><a class="btn" href="${ghBase}/releases" target="_blank" rel="noopener">${t.d_none} →</a></div>`;
+    const jars=(r.assets||[]).filter(a=>/\.jar$/.test(a.name)&&!/sources|dev/.test(a.name));
+    return`<div class="card"><h3>${title}</h3><p class="ver">${r.tag_name.replace(/^[a-z]+-/,"")} · ${new Date(r.published_at).toLocaleDateString(cur)}</p>${jars.map(a=>`<a class="btn" href="${a.browser_download_url}"><span>${a.name}</span><span>↓</span></a>`).join("")||`<a class="btn" href="${r.html_url}">${t.d_none} →</a>`}</div>`};
+  if(rel===undefined){box.innerHTML="";return}
+  box.innerHTML=card(t.d_paper,pick("paper-v"))+card(t.d_fabric,pick("fabric-v"));
+}
+async function loadReleases(){
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repoSlug)){rel=null;renderDl();return}
+  try{const r=await fetch(`https://api.github.com/repos/${repoSlug}/releases?per_page=30`);if(!r.ok)throw 0;rel=await r.json()}catch(e){rel=null}
+  renderDl();
+}
+let io;function observe(){
+  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+  $$(".reveal:not(.in)").forEach(e=>io.observe(e));
+}
+$("#lang").onchange=e=>{cur=e.target.value;localStorage.setItem("kb-lang",cur);render()};
+$("#theme").onclick=()=>{theme=theme==="dark"?"light":"dark";localStorage.setItem("kb-theme",theme);render()};
+const metaRepo=document.querySelector('meta[name=kb-repo]');if(metaRepo&&metaRepo.content)repoSlug=metaRepo.content;
+render();loadReleases();
+requestAnimationFrame(loopLab);
+setTimeout(()=>detonate(W*.5,13.5),700); // açılışta bir kez otomatik patlat
 </script>
 </body>
 </html>

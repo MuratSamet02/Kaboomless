@@ -59,8 +59,8 @@ kill_server
 cp "$LOG" "$OUT/server.log"
 
 # 5) Denetim
-grep -qi "Enabling TNTOptimizer" "$LOG" || fail "eklenti etkinleştirilmedi"
-BAD=$(grep -nE "Could not load .*TNTOptimizer|Error occurred while enabling TNTOptimizer|^\s+at dev\.tntoptimizer|\[TNTOptimizer\].*(WARN|ERROR|SEVERE)" "$LOG" | head -20)
+grep -qi "Enabling Kaboomless" "$LOG" || fail "eklenti etkinleştirilmedi"
+BAD=$(grep -nE "Could not load .*Kaboomless|Error occurred while enabling Kaboomless|^\s+at dev\.tntoptimizer|\[Kaboomless\].*(WARN|ERROR|SEVERE)" "$LOG" | head -20)
 [ -z "$BAD" ] || fail $'eklenti kaynaklı hata/uyarı:\n'"$BAD"
 STATS=$(grep -E "Fast engine: *[0-9]+" "$LOG" | tail -1)
 [ -n "$STATS" ] || fail "'tntopt stats' çıktısı log'da yok"

@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-    archivesName.set("TNTOptimizer-Paper")
+    archivesName.set("Kaboomless-Paper")
 }
 
 repositories {

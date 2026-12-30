@@ -40,7 +40,7 @@ public final class BlockQueue {
             } catch (Throwable t) {
                 if (!warned) {
                     warned = true;
-                    System.err.println("[TNTOptimizer] Ertelenmiş blok kaldırma hata verdi: " + t);
+                    System.err.println("[Kaboomless] Ertelenmiş blok kaldırma hata verdi: " + t);
                 }
             }
         }

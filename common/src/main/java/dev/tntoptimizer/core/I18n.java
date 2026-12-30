@@ -180,11 +180,11 @@ public final class I18n {
           "Eliminado de la lista de mundos: {0}",
           "Удалено из списка миров: {0}");
         p("update.available",
-          "A new TNT Optimizer version is available: {0} (installed: {1}) — {2}",
-          "Yeni bir TNT Optimizer sürümü var: {0} (kurulu: {1}) — {2}",
+          "A new Kaboomless version is available: {0} (installed: {1}) — {2}",
+          "Yeni bir Kaboomless sürümü var: {0} (kurulu: {1}) — {2}",
           "Neue TNT-Optimizer-Version verfügbar: {0} (installiert: {1}) — {2}",
-          "Hay una nueva versión de TNT Optimizer: {0} (instalada: {1}) — {2}",
-          "Доступна новая версия TNT Optimizer: {0} (установлена: {1}) — {2}");
+          "Hay una nueva versión de Kaboomless: {0} (instalada: {1}) — {2}",
+          "Доступна новая версия Kaboomless: {0} (установлена: {1}) — {2}");
         p("debug.tick",
           "[TNTOpt debug] tick: last {0} ms | max {1} ms | longest single explosion {2} ms",
           "[TNTOpt debug] tick: son {0} ms | en yüksek {1} ms | tek patlama en yüksek {2} ms",

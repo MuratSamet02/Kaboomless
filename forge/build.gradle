@@ -7,7 +7,7 @@ plugins {
 }
 
 base {
-    archivesName = 'TNTOptimizer-Forge'
+    archivesName = 'Kaboomless-Forge'
 }
 
 java {

@@ -6,7 +6,7 @@ plugins {
 }
 
 base {
-    archivesName.set("TNTOptimizer-Folia")
+    archivesName.set("Kaboomless-Folia")
 }
 
 repositories {

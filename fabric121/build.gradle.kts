@@ -11,7 +11,7 @@ val loader = (findProperty("loaderVersion") as String?) ?: "0.18.4"
 val modmenu = (findProperty("modmenuVersion") as String?) ?: "13.0.3"
 
 base {
-    archivesName.set("TNTOptimizer-Fabric-$mc")
+    archivesName.set("Kaboomless-Fabric-$mc")
 }
 
 repositories {

@@ -5,7 +5,7 @@ license="MIT"
 [[mods]]
 modId="tntoptimizer"
 version="${mod_version}"
-displayName="TNT Optimizer"
+displayName="Kaboomless"
 description='''Fast explosion calculation for huge TNT blasts, identical-TNT merging, automatic adaptation and client FPS limits. (Experimental NeoForge build)'''
 logoFile="assets/tntoptimizer/icon.png"
 

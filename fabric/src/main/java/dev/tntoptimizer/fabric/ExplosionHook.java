@@ -72,7 +72,7 @@ public final class ExplosionHook {
             return out;
         } catch (Throwable t) {
             failed = true; // bir kez uyar, sonra vanilla'ya geri döner; oyun çökmez
-            System.err.println("[TNTOptimizer] Hızlı hesaplama hata verdi, vanilla'ya dönülüyor: " + t);
+            System.err.println("[Kaboomless] Hızlı hesaplama hata verdi, vanilla'ya dönülüyor: " + t);
             t.printStackTrace();
             return null;
         }

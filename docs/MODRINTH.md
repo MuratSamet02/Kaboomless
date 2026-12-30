@@ -1,6 +1,6 @@
 # Modrinth sayfa metni / Modrinth page text
 
-Başlık / Title: **TNT Optimizer**
+Başlık / Title: **Kaboomless**
 Kısa açıklama / Summary (≤ 256 karakter):
 > Fast TNT explosion engine for huge blasts — merges identical TNT, groups dense explosions and adapts to server load. Paper plugin + Fabric mod. / Dev TNT patlamaları için hızlı patlama motoru.
 
@@ -12,7 +12,7 @@ Ortam / Environment: Fabric → client + server (isteğe bağlı), Paper → ser
 
 ## English
 
-**TNT Optimizer** makes huge TNT explosions much cheaper to calculate — without cancelling a single explosion.
+**Kaboomless** makes huge TNT explosions much cheaper to calculate — without cancelling a single explosion.
 
 **What it does**
 - **Fast explosion math:** replaces vanilla's 1352-ray calculation with algorithms that read far fewer blocks (`AUTO`, `WAVEFRONT`, `RAY_CACHE`).
@@ -38,7 +38,7 @@ Ortam / Environment: Fabric → client + server (isteğe bağlı), Paper → ser
 
 ## Türkçe
 
-**TNT Optimizer**, tek bir patlamayı bile iptal etmeden dev TNT patlamalarının hesaplamasını çok daha ucuz hale getirir.
+**Kaboomless**, tek bir patlamayı bile iptal etmeden dev TNT patlamalarının hesaplamasını çok daha ucuz hale getirir.
 
 **Ne yapar?**
 - **Hızlı patlama hesabı:** Vanilla'nın 1352 ışınlı hesabı yerine çok daha az blok okuyan algoritmalar.

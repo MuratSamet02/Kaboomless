@@ -22,7 +22,7 @@ SERVER = {
  "worlds.mode_set": ("World filter mode set: {0}", "Dünya filtresi modu ayarlandı: {0}", "Weltfilter-Modus gesetzt: {0}", "Modo de filtro de mundos establecido: {0}", "Режим фильтра миров установлен: {0}"),
  "worlds.added": ("Added to the world list: {0}", "Dünya listesine eklendi: {0}", "Zur Weltenliste hinzugefügt: {0}", "Añadido a la lista de mundos: {0}", "Добавлено в список миров: {0}"),
  "worlds.removed": ("Removed from the world list: {0}", "Dünya listesinden çıkarıldı: {0}", "Aus der Weltenliste entfernt: {0}", "Eliminado de la lista de mundos: {0}", "Удалено из списка миров: {0}"),
- "update.available": ("A new TNT Optimizer version is available: {0} (installed: {1}) — {2}", "Yeni bir TNT Optimizer sürümü var: {0} (kurulu: {1}) — {2}", "Neue TNT-Optimizer-Version verfügbar: {0} (installiert: {1}) — {2}", "Hay una nueva versión de TNT Optimizer: {0} (instalada: {1}) — {2}", "Доступна новая версия TNT Optimizer: {0} (установлена: {1}) — {2}"),
+ "update.available": ("A new Kaboomless version is available: {0} (installed: {1}) — {2}", "Yeni bir Kaboomless sürümü var: {0} (kurulu: {1}) — {2}", "Neue TNT-Optimizer-Version verfügbar: {0} (installiert: {1}) — {2}", "Hay una nueva versión de Kaboomless: {0} (instalada: {1}) — {2}", "Доступна новая версия Kaboomless: {0} (установлена: {1}) — {2}"),
  "debug.tick": ("[TNTOpt debug] tick: last {0} ms | max {1} ms | longest single explosion {2} ms",
    "[TNTOpt debug] tick: son {0} ms | en yüksek {1} ms | tek patlama en yüksek {2} ms",
    "[TNTOpt debug] Tick: zuletzt {0} ms | max. {1} ms | längste Einzelexplosion {2} ms",
@@ -257,8 +257,8 @@ open(P + '/common/src/main/java/dev/tntoptimizer/core/I18n.java', 'w', encoding=
 
 # ------------------ MOD: Minecraft dil dosyaları ------------------
 MOD = {
- "tntoptimizer.screen.title": ("TNT Optimizer",)*5,
- "tntoptimizer.screen.heading": ("TNT Optimizer — Settings", "TNT Optimizer — Ayarlar", "TNT Optimizer — Einstellungen", "TNT Optimizer — Ajustes", "TNT Optimizer — Настройки"),
+ "tntoptimizer.screen.title": ("Kaboomless",)*5,
+ "tntoptimizer.screen.heading": ("Kaboomless — Settings", "Kaboomless — Ayarlar", "Kaboomless — Einstellungen", "Kaboomless — Ajustes", "Kaboomless — Настройки"),
  "tntoptimizer.on": SERVER["gui.on"], "tntoptimizer.off": SERVER["gui.off"],
  "tntoptimizer.unlimited": SERVER["gui.unlimited"],
  "tntoptimizer.blocks": ("%s blocks", "%s blok", "%s Blöcke", "%s bloques", "%s блоков"),

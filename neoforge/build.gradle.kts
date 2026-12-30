@@ -6,7 +6,7 @@ plugins {
 }
 
 base {
-    archivesName.set("TNTOptimizer-NeoForge")
+    archivesName.set("Kaboomless-NeoForge")
 }
 
 java {
