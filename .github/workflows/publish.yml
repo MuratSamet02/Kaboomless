@@ -42,7 +42,7 @@ jobs:
       HAVE_HANGAR: ${{ secrets.HANGAR_API_TOKEN != '' && vars.HANGAR_SLUG != '' }}
       TARGETS: ${{ inputs.targets || 'all' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Sürüm ve notlar
         run: |
