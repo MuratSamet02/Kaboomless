@@ -143,7 +143,7 @@ jobs:
           done
 
       - name: Paper release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: paper-v${{ env.VERSION }}
           name: Paper v${{ env.VERSION }}
@@ -156,7 +156,7 @@ jobs:
             paperintegrations/build/libs/Kaboomless-Integrations-*.jar
 
       - name: Fabric release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: fabric-v${{ env.VERSION }}
           name: Fabric v${{ env.VERSION }}
@@ -168,7 +168,7 @@ jobs:
 
       - name: NeoForge release (deneysel, yalnızca derlendiyse)
         if: ${{ hashFiles('neoforge/build/libs/*.jar') != '' }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: neoforge-v${{ env.VERSION }}
           name: NeoForge v${{ env.VERSION }} (deneysel)
@@ -180,7 +180,7 @@ jobs:
 
       - name: Forge release (deneysel, yalnızca derlendiyse)
         if: ${{ hashFiles('forge/build/libs/*.jar') != '' }}
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: forge-v${{ env.VERSION }}
           name: Forge v${{ env.VERSION }} (deneysel)
