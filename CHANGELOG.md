@@ -1,5 +1,16 @@
 # Changelog / Değişiklik günlüğü
 
+## 2.0.2 — CurseForge yayını
+- `publish.yml`: CurseForge (yalnızca Fabric) eklendi (`CURSEFORGE_TOKEN`, `CURSEFORGE_ID_FABRIC`; hedef seçimi `targets`). Paper eklentisi CurseForge'a elle yüklenir (mc-publish eklentileri atlar). CurseForge'un 26.1.2 sürümünü tanıyıp tanımadığı ve ilk yükleme doğrulanmadı
+
+## 2.0.1 — Depo tasarımı ve release sağlamlaştırma
+- **Yeni depo yüzü:** baştan yazılan `README.md` (afiş, rozetler, içindekiler, mermaid akış şeması, karşılaştırma ve uyumluluk tabloları, SSS) + `README.tr/de/es/ru.md`; `docs/assets/` (logo, afiş, 1280×640 sosyal önizleme); `LICENSE` (MIT — README'de zaten MIT yazıyordu, dosya eksikti)
+- Topluluk dosyaları: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, PR şablonu, yeni "Compatibility report" issue formu, `dependabot.yml`, `.editorconfig`, `.gitattributes`
+- Yeni dokümanlar: `docs/README.md` (dizin), `CONFIGURATION.md` (tüm ayarlar), `COMPATIBILITY.md`, `ARCHITECTURE.md`, `FAQ.md`, `REPO_SETUP.md` (Pages, konular, sosyal önizleme, etiketler); `tools/setup-labels.sh`
+- `repo-setup.yml`: README/docs içindeki `OWNER/REPO` yer tutucusunu ilk push'ta gerçek depo adıyla doldurup `[skip ci]` ile commit'ler
+- **Release sağlamlaştırma:** jar'lar ayrıca Actions artifact olarak saklanır; yeni `tools/verify-release.sh` her release'te jar var mı bakar, yoksa derlenmiş jar'ları `gh release upload` ile yükler, yine yoksa adımı kırmızı yapar (sessiz "sadece kaynak kodu" sonucu artık görünür). Nedeni kullanıcı raporu: release'te yalnızca kaynak kodu görünüyordu; kök neden günlük olmadan doğrulanamadı
+- Eski `banner.png` kaldırıldı (eski ada aitti)
+
 ## 2.0.0 — Yeni ad: Kaboomless
 - Ürün adı **Kaboomless** oldu: eklenti/mod görünen adı, jar adları (`Kaboomless-Paper-…`, `-Fabric-`, `-Folia-`, `-NeoForge-`, `-Forge-`, `-Integrations-`), plugin.yml `name`, log öneki, 5 dilli mesajlar, README/docs, workflow'lar ve duman testleri
 - **Değişmeyenler** (uyumluluk): komut `/tntopt` (+ yeni takma ad `/kaboomless`), izinler `tntoptimizer.*`, Fabric/Forge mod kimliği `tntoptimizer`, `config/tntoptimizer.json`, Java paketi `dev.tntoptimizer`, API sınıfı `TntOptimizerApi`

@@ -1,0 +1,131 @@
+name: Publish (Modrinth / Hangar)
+
+# YALNIZCA elle (workflow_dispatch) veya "publish-v*" etiketiyle çalışır; her push'ta ÇALIŞMAZ.
+# Release akışının (build.yml) ürettiği, GitHub release'inde duran jar'ları yükler; yeniden derlemez.
+#
+# Gerekenler (Settings → Secrets and variables → Actions):
+#   Secrets:   MODRINTH_TOKEN, HANGAR_API_TOKEN, CURSEFORGE_TOKEN
+#   Variables: MODRINTH_ID_PAPER, MODRINTH_ID_FABRIC (Modrinth proje kimlikleri), HANGAR_SLUG (Hangar proje adı),
+#              CURSEFORGE_ID_FABRIC (CurseForge proje kimliği; yalnızca Fabric modu, bkz. docs/PUBLISHING.md)
+# Eksik olan hedef sessizce atlanır.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_type:
+        description: "Modrinth sürüm türü"
+        type: choice
+        options: [beta, release, alpha]
+        default: beta
+      hangar_channel:
+        description: "Hangar kanalı (Hangar'da önceden oluşturulmuş olmalı)"
+        type: string
+        default: Snapshot
+      targets:
+        description: "Hedefler"
+        type: choice
+        options: [all, modrinth, curseforge, hangar]
+        default: all
+  push:
+    tags: [ "publish-v*" ]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HAVE_MODRINTH: ${{ secrets.MODRINTH_TOKEN != '' }}
+      HAVE_CURSEFORGE: ${{ secrets.CURSEFORGE_TOKEN != '' }}
+      HAVE_HANGAR: ${{ secrets.HANGAR_API_TOKEN != '' && vars.HANGAR_SLUG != '' }}
+      TARGETS: ${{ inputs.targets || 'all' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sürüm ve notlar
+        run: |
+          VERSION=$(grep '^version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          python3 tools/release-notes.py "$VERSION" "${{ github.run_number }}"
+
+      - name: Release jar'larını indir
+        run: |
+          mkdir -p dl
+          gh release download "paper-v${VERSION}" -R "$GITHUB_REPOSITORY" -D dl -p "Kaboomless-Paper-${VERSION}.jar" || echo "::warning::Paper jar bulunamadı"
+          gh release download "fabric-v${VERSION}" -R "$GITHUB_REPOSITORY" -D dl -p "Kaboomless-Fabric-${VERSION}.jar" || echo "::warning::Fabric jar bulunamadı"
+          ls -la dl
+
+      - name: Modrinth — Paper
+        if: ${{ env.HAVE_MODRINTH == 'true' && vars.MODRINTH_ID_PAPER != '' && (env.TARGETS == 'all' || env.TARGETS == 'modrinth') && hashFiles('dl/Kaboomless-Paper-*.jar') != '' }}
+        continue-on-error: true
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID_PAPER }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          name: Kaboomless (Paper) v${{ env.VERSION }}
+          version: ${{ env.VERSION }}
+          version-type: ${{ inputs.version_type || 'beta' }}
+          changelog-file: release-notes-paper.md
+          loaders: |
+            paper
+            spigot
+            bukkit
+          game-versions: 26.1.2
+          files: dl/Kaboomless-Paper-${{ env.VERSION }}.jar
+
+      - name: Modrinth — Fabric
+        if: ${{ env.HAVE_MODRINTH == 'true' && vars.MODRINTH_ID_FABRIC != '' && (env.TARGETS == 'all' || env.TARGETS == 'modrinth') && hashFiles('dl/Kaboomless-Fabric-*.jar') != '' }}
+        continue-on-error: true
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          modrinth-id: ${{ vars.MODRINTH_ID_FABRIC }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          name: Kaboomless (Fabric) v${{ env.VERSION }}
+          version: ${{ env.VERSION }}
+          version-type: ${{ inputs.version_type || 'beta' }}
+          changelog-file: release-notes-fabric.md
+          loaders: fabric
+          game-versions: 26.1.2
+          files: dl/Kaboomless-Fabric-${{ env.VERSION }}.jar
+
+      - name: CurseForge — Fabric
+        if: ${{ env.HAVE_CURSEFORGE == 'true' && vars.CURSEFORGE_ID_FABRIC != '' && (env.TARGETS == 'all' || env.TARGETS == 'curseforge') && hashFiles('dl/Kaboomless-Fabric-*.jar') != '' }}
+        continue-on-error: true
+        uses: Kir-Antipov/mc-publish@v3.3
+        with:
+          curseforge-id: ${{ vars.CURSEFORGE_ID_FABRIC }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          name: Kaboomless (Fabric) v${{ env.VERSION }}
+          version: ${{ env.VERSION }}
+          version-type: ${{ inputs.version_type || 'beta' }}
+          changelog-file: release-notes-fabric.md
+          loaders: fabric
+          game-versions: 26.1.2
+          files: dl/Kaboomless-Fabric-${{ env.VERSION }}.jar
+
+      - uses: actions/setup-java@v4
+        if: ${{ env.HAVE_HANGAR == 'true' && (env.TARGETS == 'all' || env.TARGETS == 'hangar') && hashFiles('dl/Kaboomless-Paper-*.jar') != '' }}
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: ${{ env.HAVE_HANGAR == 'true' && (env.TARGETS == 'all' || env.TARGETS == 'hangar') && hashFiles('dl/Kaboomless-Paper-*.jar') != '' }}
+        with:
+          gradle-version: current
+
+      - name: Hangar — Paper
+        if: ${{ env.HAVE_HANGAR == 'true' && (env.TARGETS == 'all' || env.TARGETS == 'hangar') && hashFiles('dl/Kaboomless-Paper-*.jar') != '' }}
+        continue-on-error: true
+        working-directory: tools/publish
+        env:
+          HANGAR_API_TOKEN: ${{ secrets.HANGAR_API_TOKEN }}
+        run: |
+          gradle publishPluginPublicationToHangar \
+            -PjarPath="$GITHUB_WORKSPACE/dl/Kaboomless-Paper-${VERSION}.jar" \
+            -PpubVersion="${VERSION}" \
+            -PchangelogFile="$GITHUB_WORKSPACE/release-notes-paper.md" \
+            -Pchannel="${{ inputs.hangar_channel || 'Snapshot' }}" \
+            -PhangarSlug="${{ vars.HANGAR_SLUG }}" --stacktrace

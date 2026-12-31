@@ -1,0 +1,35 @@
+name: Repo setup
+
+# Replaces the placeholder (OWNER slash REPO) in README/docs/issue templates with this repository's real name.
+# Runs on push to main and manually; commits with [skip ci] so nothing else is triggered.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill placeholders
+        id: fill
+        run: |
+          PLACEHOLDER="OWNER/REPO"
+          FILES=$(git grep -lE "OWNER/REPO|OWNER\.github\.io" -- ':!.github/workflows/repo-setup.yml' || true)
+          if [ -z "$FILES" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          OWNER="${GITHUB_REPOSITORY%%/*}"; REPO="${GITHUB_REPOSITORY##*/}"
+          for f in $FILES; do
+            sed -i "s#https://OWNER.github.io/REPO#https://${OWNER}.github.io/${REPO}#g; s#$PLACEHOLDER#${GITHUB_REPOSITORY}#g" "$f"
+          done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Commit
+        if: steps.fill.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: fill in repository name [skip ci]"
+          git push

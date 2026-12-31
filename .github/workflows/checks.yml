@@ -21,6 +21,76 @@ jobs:
           mkdir -p out
           javac -encoding UTF-8 -d out $(find common/src -name '*.java')
           java -cp out dev.tntoptimizer.core.SelfTest
+      - name: Validate mod language files
+        run: |
+          python3 - <<'PY'
+          import json, glob, re
+          d0 = 'fabric/src/main/resources/assets/tntoptimizer/lang/'
+          base = json.load(open(d0 + 'en_us.json', encoding='utf-8'))
+          ok = True
+          for f in sorted(glob.glob(d0 + '*.json')):
+              d = json.load(open(f, encoding='utf-8'))
+              miss = set(base) - set(d)
+              if miss:
+                  print(f, 'missing keys', sorted(miss)); ok = False
+              for k, v in d.items():
+                  if k in base and len(re.findall(r'%s', v)) != len(re.findall(r'%s', base[k])):
+                      print(f, 'placeholder mismatch', k); ok = False
+          print('language files OK' if ok else 'language files FAILED')
+          raise SystemExit(0 if ok else 1)
+          PY
+
+  paper-smoke:
+    name: Paper 26.1.2 smoke test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - name: Build plugin
+        run: gradle :paper:build --stacktrace
+      - name: Run real Paper server
+        run: bash tools/smoke-paper.sh "$(ls paper/build/libs/Kaboomless-Paper-*.jar | grep -v sources | head -1)" 26.1.2
+        env:
+          SMOKE_OUT: ${{ github.workspace }}/smoke-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper-smoke-log
+          path: smoke-out/server.log
+
+  fabric-smoke:
+    name: Fabric 26.1.2 smoke test
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - name: Build mod
+        run: gradle :fabric:build --stacktrace
+      - name: Run real Fabric server
+        run: bash tools/smoke-fabric.sh "$(ls fabric/build/libs/Kaboomless-Fabric-*.jar | grep -v -E 'sources|dev' | head -1)" 26.1.2
+        env:
+          SMOKE_OUT: ${{ github.workspace }}/smoke-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fabric-smoke-log
+          path: smoke-out/server.log
 
   paper-legacy:
     name: Experimental Paper ${{ matrix.label }}
@@ -46,8 +116,8 @@ jobs:
         run: gradle :paper121:build -Plegacy=true -PpaperApi=${{ matrix.api }} -PtargetLabel=${{ matrix.label }} --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: TNTOptimizer-Paper-${{ matrix.label }}-experimental
-          path: paper121/build/libs/TNTOptimizer-Paper-*.jar
+          name: Kaboomless-Paper-${{ matrix.label }}-experimental
+          path: paper121/build/libs/Kaboomless-Paper-*.jar
       - name: Report failure
         if: failure()
         run: echo "::warning title=Paper ${{ matrix.label }} derlenemedi::Deneysel derleme basarisiz (ayrinti icin bu isin logu)"
@@ -77,8 +147,8 @@ jobs:
       - run: rm -f fabric121/build/libs/*-dev.jar fabric121/build/libs/*-sources.jar || true
       - uses: actions/upload-artifact@v4
         with:
-          name: TNTOptimizer-Fabric-${{ matrix.mc }}-experimental
-          path: fabric121/build/libs/TNTOptimizer-Fabric-*.jar
+          name: Kaboomless-Fabric-${{ matrix.mc }}-experimental
+          path: fabric121/build/libs/Kaboomless-Fabric-*.jar
       - name: Report failure
         if: failure()
         run: echo "::warning title=Fabric ${{ matrix.mc }} derlenemedi::Deneysel derleme basarisiz (ayrinti icin bu isin logu)"
@@ -100,8 +170,8 @@ jobs:
         run: gradle :neoforge:build -Pneoforge=true --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: TNTOptimizer-NeoForge-experimental
-          path: neoforge/build/libs/TNTOptimizer-NeoForge-*.jar
+          name: Kaboomless-NeoForge-experimental
+          path: neoforge/build/libs/Kaboomless-NeoForge-*.jar
       - name: Report failure
         if: failure()
         run: echo "::warning title=NeoForge derlenemedi::Deneysel derleme basarisiz (ayrinti icin bu isin logu)"
@@ -123,8 +193,58 @@ jobs:
         run: gradle :paperfolia:build -Pfolia=true --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: TNTOptimizer-Folia-experimental
-          path: paperfolia/build/libs/TNTOptimizer-Folia-*.jar
+          name: Kaboomless-Folia-experimental
+          path: paperfolia/build/libs/Kaboomless-Folia-*.jar
       - name: Report failure
         if: failure()
         run: echo "::warning title=Folia derlenemedi::Deneysel derleme basarisiz (ayrinti icin bu isin logu)"
+
+  forge-experimental:
+    name: Experimental Forge 26.1.2
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - name: Build (experimental)
+        run: gradle :forge:build -Pforge=true --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kaboomless-Forge-experimental
+          path: forge/build/libs/Kaboomless-Forge-*.jar
+      - name: Report failure
+        if: failure()
+        run: echo "::warning title=Forge derlenemedi::Deneysel derleme basarisiz (ayrinti icin bu isin logu)"
+
+  paper-bstats:
+    name: Paper with bStats
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - name: Build
+        run: gradle :paperstats:build -Pbstats=true --stacktrace
+      - name: Verify bStats is relocated inside the jar
+        run: |
+          unzip -l paperstats/build/libs/Kaboomless-Paper-*.jar | grep -q "dev/tntoptimizer/shaded/bstats/bukkit/Metrics.class"
+          ! unzip -l paperstats/build/libs/Kaboomless-Paper-*.jar | grep -q " org/bstats/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kaboomless-Paper-bstats
+          path: paperstats/build/libs/Kaboomless-Paper-*.jar
+      - name: Report failure
+        if: failure()
+        run: echo "::warning title=bStats derlemesi basarisiz::Release normal Paper jar ile devam eder"

@@ -1,0 +1,53 @@
+name: 🧪 Compatibility report
+description: Tell us whether Kaboomless works on your platform or with another plugin/mod.
+title: "[Compat] "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! These reports tell us which experimental builds actually work.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which build?
+      options:
+        - Paper 26.1.2
+        - Fabric 26.1.2
+        - Paper 1.21.x
+        - Fabric 1.21.x
+        - Folia
+        - NeoForge
+        - Forge
+        - Integrations add-on (PlaceholderAPI / WorldGuard)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Minecraft, server software / loader, and Kaboomless version.
+      placeholder: "MC 26.1.2, Paper build 67, Kaboomless 2.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works fine
+        - Works with problems
+        - Does not load / crashes
+        - Conflicts with another plugin or mod
+    validations:
+      required: true
+  - type: input
+    id: other
+    attributes:
+      label: Other plugins/mods involved (if any)
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you try? Paste relevant log lines and `/tntopt debug` output.
+      render: text

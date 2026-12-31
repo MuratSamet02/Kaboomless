@@ -1,0 +1,41 @@
+name: Hata bildirimi / Bug report
+description: Çökme, bağlantı kopması, yanlış patlama davranışı / Crash, disconnects, wrong behaviour
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Paper eklentisi, Fabric modu (sunucu), Fabric modu (istemci)]
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Sürümler / Versions
+      description: Minecraft, Paper veya Fabric Loader, eklenti/mod sürümü
+      placeholder: "Minecraft 26.1.2, Paper build 1xx, Kaboomless 1.1.1"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: Ne oldu? / What happened?
+      description: TNT sayısı ve düzeneği (küp, top, duper...) ile birlikte anlat
+    validations: { required: true }
+  - type: textarea
+    id: debug
+    attributes:
+      label: "/tntopt debug çıktısı (Paper)"
+      description: Patlamadan hemen sonra çalıştır ve yapıştır
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log / hata mesajı
+      description: latest.log'dan ilgili kısım, atılma ekranındaki mesaj
+      render: text
+  - type: textarea
+    id: config
+    attributes:
+      label: Ayarlar / config
+      description: config.yml (Paper) veya config/tntoptimizer.json (Fabric)
+      render: yaml

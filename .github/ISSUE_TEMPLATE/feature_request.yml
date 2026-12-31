@@ -1,0 +1,13 @@
+name: Özellik isteği / Feature request
+description: Yeni özellik veya sürüm/platform desteği iste / Request a feature or platform support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Ne istiyorsun? / What do you want?
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Neden? Hangi senaryoda? / Why? Which scenario?

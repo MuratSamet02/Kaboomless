@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Ask a question / share a setup
+    url: https://github.com/OWNER/REPO/discussions
+    about: Questions, configuration help and show-and-tell belong in Discussions.
+  - name: 📚 Read the docs and FAQ first
+    url: https://github.com/OWNER/REPO/blob/main/docs/README.md
+    about: Configuration reference, compatibility matrix and FAQ.
+  - name: 🔐 Report a security problem
+    url: https://github.com/OWNER/REPO/security/advisories/new
+    about: Please report vulnerabilities privately.
