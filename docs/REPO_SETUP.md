@@ -9,7 +9,7 @@ README and docs contain a placeholder (the word OWNER, a slash, the word REPO) i
 ## 2. About box (right side of the repo page)
 
 - **Description:** `Fast TNT explosion engine for Paper and Fabric — same craters, no cancelled blasts, no lag.`
-- **Website:** `https://OWNER.github.io/REPO/` (after step 4)
+- **Website:** `https://MuratSamet02.github.io/Kaboomless/` (after step 4)
 - **Topics:** `minecraft` `paper` `papermc` `fabric` `fabricmc` `minecraft-plugin` `minecraft-mod` `tnt` `explosion` `performance` `optimization` `lag` `folia` `neoforge` `forge`
 
 ## 3. Social preview image

@@ -2,18 +2,18 @@
 
 <img src="docs/assets/banner.svg" alt="Kaboomless — Бум. Без лагов." width="100%">
 
-<a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?include_prereleases&label=release&color=ff6a2b"></a>
-<a href="../../actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/build.yml?branch=main&label=build"></a>
-<a href="../../actions/workflows/checks.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/checks.yml?branch=main&label=checks"></a>
+<a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/MuratSamet02/Kaboomless?include_prereleases&label=release&color=ff6a2b"></a>
+<a href="../../actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/MuratSamet02/Kaboomless/build.yml?branch=main&label=build"></a>
+<a href="../../actions/workflows/checks.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/MuratSamet02/Kaboomless/checks.yml?branch=main&label=checks"></a>
 <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-26.1.2-62b47a">
 <img alt="Java" src="https://img.shields.io/badge/Java-25-f89820">
 <img alt="Platforms" src="https://img.shields.io/badge/Paper%20%C2%B7%20Fabric-ff2e7e">
 <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
-<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/OWNER/REPO?style=flat&color=ffb02e"></a>
+<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MuratSamet02/Kaboomless?style=flat&color=ffb02e"></a>
 
 **Быстрый движок взрывов TNT для Paper и Fabric. Те же кратеры, ни один взрыв не отменяется.**
 
-[**⬇ Скачать**](../../releases) · [**🧪 Лаборатория взрывов**](https://OWNER.github.io/REPO/) · [**📚 Документация**](docs/README.md) · [**🐞 Сообщить об ошибке**](../../issues/new/choose) · [**💬 Обсуждения**](../../discussions)
+[**⬇ Скачать**](../../releases) · [**🧪 Лаборатория взрывов**](https://MuratSamet02.github.io/Kaboomless/) · [**📚 Документация**](docs/README.md) · [**🐞 Сообщить об ошибке**](../../issues/new/choose) · [**💬 Обсуждения**](../../discussions)
 
 [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · **Русский**
 

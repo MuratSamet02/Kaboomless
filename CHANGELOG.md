@@ -7,7 +7,7 @@
 - **Yeni depo yüzü:** baştan yazılan `README.md` (afiş, rozetler, içindekiler, mermaid akış şeması, karşılaştırma ve uyumluluk tabloları, SSS) + `README.tr/de/es/ru.md`; `docs/assets/` (logo, afiş, 1280×640 sosyal önizleme); `LICENSE` (MIT — README'de zaten MIT yazıyordu, dosya eksikti)
 - Topluluk dosyaları: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `SUPPORT.md`, PR şablonu, yeni "Compatibility report" issue formu, `dependabot.yml`, `.editorconfig`, `.gitattributes`
 - Yeni dokümanlar: `docs/README.md` (dizin), `CONFIGURATION.md` (tüm ayarlar), `COMPATIBILITY.md`, `ARCHITECTURE.md`, `FAQ.md`, `REPO_SETUP.md` (Pages, konular, sosyal önizleme, etiketler); `tools/setup-labels.sh`
-- `repo-setup.yml`: README/docs içindeki `OWNER/REPO` yer tutucusunu ilk push'ta gerçek depo adıyla doldurup `[skip ci]` ile commit'ler
+- `repo-setup.yml`: README/docs içindeki `MuratSamet02/Kaboomless` yer tutucusunu ilk push'ta gerçek depo adıyla doldurup `[skip ci]` ile commit'ler
 - **Release sağlamlaştırma:** jar'lar ayrıca Actions artifact olarak saklanır; yeni `tools/verify-release.sh` her release'te jar var mı bakar, yoksa derlenmiş jar'ları `gh release upload` ile yükler, yine yoksa adımı kırmızı yapar (sessiz "sadece kaynak kodu" sonucu artık görünür). Nedeni kullanıcı raporu: release'te yalnızca kaynak kodu görünüyordu; kök neden günlük olmadan doğrulanamadı
 - Eski `banner.png` kaldırıldı (eski ada aitti)
 

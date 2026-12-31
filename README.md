@@ -2,19 +2,19 @@
 
 <img src="docs/assets/banner.svg" alt="Kaboomless — Boom. Without the lag." width="100%">
 
-<a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/OWNER/REPO?include_prereleases&label=release&color=ff6a2b"></a>
-<a href="../../actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/build.yml?branch=main&label=build"></a>
-<a href="../../actions/workflows/checks.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/OWNER/REPO/checks.yml?branch=main&label=checks"></a>
+<a href="../../releases"><img alt="Release" src="https://img.shields.io/github/v/release/MuratSamet02/Kaboomless?include_prereleases&label=release&color=ff6a2b"></a>
+<a href="../../actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/MuratSamet02/Kaboomless/build.yml?branch=main&label=build"></a>
+<a href="../../actions/workflows/checks.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/MuratSamet02/Kaboomless/checks.yml?branch=main&label=checks"></a>
 <img alt="Minecraft" src="https://img.shields.io/badge/Minecraft-26.1.2-62b47a">
 <img alt="Java" src="https://img.shields.io/badge/Java-25-f89820">
 <img alt="Platforms" src="https://img.shields.io/badge/Paper%20%C2%B7%20Fabric-ff2e7e">
 <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue"></a>
-<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/OWNER/REPO?style=flat&color=ffb02e"></a>
+<a href="../../stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/MuratSamet02/Kaboomless?style=flat&color=ffb02e"></a>
 
 **A fast TNT explosion engine for Paper and Fabric.**
 Same craters. No cancelled blasts. A server that keeps its TPS when the TNT starts flying.
 
-[**⬇ Download**](../../releases) · [**🧪 Explosion Lab**](https://OWNER.github.io/REPO/) · [**📚 Docs**](docs/README.md) · [**🐞 Report a bug**](../../issues/new/choose) · [**💬 Discussions**](../../discussions)
+[**⬇ Download**](../../releases) · [**🧪 Explosion Lab**](https://MuratSamet02.github.io/Kaboomless/) · [**📚 Docs**](docs/README.md) · [**🐞 Report a bug**](../../issues/new/choose) · [**💬 Discussions**](../../discussions)
 
 **English** · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Русский](README.ru.md)
 
@@ -88,7 +88,7 @@ Kaboomless replaces that calculation with a far cheaper one — and follows one 
 
 The project site has an interactive **Explosion Lab**: a tiny 2D model that runs the vanilla-style rays and the cached version on the *same* terrain and shows that the crater is identical while the number of world reads collapses.
 
-👉 **https://OWNER.github.io/REPO/** *(enable GitHub Pages once — see [docs/REPO_SETUP.md](docs/REPO_SETUP.md))*
+👉 **https://MuratSamet02.github.io/Kaboomless/** *(enable GitHub Pages once — see [docs/REPO_SETUP.md](docs/REPO_SETUP.md))*
 
 ## 🚀 Quick start
 

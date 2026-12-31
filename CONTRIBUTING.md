@@ -16,7 +16,7 @@ Thanks for helping! This project is small on purpose and careful about one thing
 - No IDE-specific files are committed.
 
 ```bash
-git clone https://github.com/OWNER/REPO && cd REPO
+git clone https://github.com/MuratSamet02/Kaboomless && cd REPO
 gradle :paper:build :fabric:build
 ```
 
