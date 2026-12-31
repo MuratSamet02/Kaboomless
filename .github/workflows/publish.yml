@@ -111,7 +111,7 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         if: ${{ env.HAVE_HANGAR == 'true' && (env.TARGETS == 'all' || env.TARGETS == 'hangar') && hashFiles('dl/Kaboomless-Paper-*.jar') != '' }}
         with:
           gradle-version: current
